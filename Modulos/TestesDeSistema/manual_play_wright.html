@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual Playwright JavaScript — Guia Moderno de Testes e Automação</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* Custom scrollbar and subtle syntax colors */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.55); }
+    .code-kw { color: #c084fc; }
+    .code-fn { color: #60a5fa; }
+    .code-str { color: #34d399; }
+    .code-cm { color: #64748b; font-style: italic; }
+    .code-num { color: #fbbf24; }
+    .nav-link.active {
+      color: #10b981;
+      background-color: rgba(16, 185, 129, 0.12);
+    }
+    html:not(.dark) .code-kw { color: #7e22ce; }
+    html:not(.dark) .code-fn { color: #2563eb; }
+    html:not(.dark) .code-str { color: #059669; }
+    html:not(.dark) .code-cm { color: #64748b; }
+    html:not(.dark) .code-num { color: #d97706; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Toast de Copiado -->
+  <div id="copy-toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="flex items-center gap-2 rounded-xl bg-slate-900 dark:bg-emerald-600 text-white px-4 py-2.5 shadow-xl border border-slate-700 dark:border-emerald-400/30 text-sm font-medium">
+      <svg class="w-4 h-4 text-emerald-400 dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+      <span>Código copiado para a área de transferência!</span>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-950/80 backdrop-blur-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand -->
+        <a href="#topo" class="flex items-center gap-2.5 shrink-0 group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20 text-white font-bold text-lg group-hover:scale-105 transition-transform">
+            🎭
+          </div>
+          <div class="leading-tight">
+            <span class="font-bold text-slate-900 dark:text-white tracking-tight block text-sm sm:text-base">Playwright <span class="text-emerald-500">JS</span></span>
+            <span class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Manual Prático & Referência</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-1">
+          <a href="#historia" class="nav-link px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">História</a>
+          <a href="#testes" class="nav-link px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">Testes</a>
+          <a href="#projetos" class="nav-link px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">Projetos Práticos</a>
+          <a href="#automacao" class="nav-link px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">Exemplos de Automação</a>
+          <a href="#comandos" class="nav-link px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">Comandos no Prompt</a>
+          <a href="#similares" class="nav-link px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">Softwares Similares</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-2">
+          <button id="theme-toggle" type="button" aria-label="Alternar tema" class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition">
+            <!-- Sun (shown in dark) -->
+            <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <!-- Moon (shown in light) -->
+            <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          </button>
+
+          <button id="mobile-menu-btn" type="button" aria-label="Abrir menu" class="lg:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900 text-slate-700 dark:text-slate-200">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-1">
+      <a href="#historia" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-500/10 hover:text-emerald-500">1. História</a>
+      <a href="#testes" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-500/10 hover:text-emerald-500">2. Testes</a>
+      <a href="#projetos" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-500/10 hover:text-emerald-500">3. Projetos Práticos</a>
+      <a href="#automacao" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-500/10 hover:text-emerald-500">4. Exemplos de Automação</a>
+      <a href="#comandos" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-500/10 hover:text-emerald-500">5. Comandos no Prompt</a>
+      <a href="#similares" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-500/10 hover:text-emerald-500">6. Softwares Similares</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="topo" class="relative overflow-hidden border-b border-slate-200 dark:border-slate-800/80">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-emerald-500/15 via-transparent to-indigo-500/10 pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 relative">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-xs font-semibold tracking-wide uppercase">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Guia Completo • JavaScript &amp; Node.js
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+            Domine o <span class="bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-400 bg-clip-text text-transparent">Playwright</span> em JavaScript
+          </h1>
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
+            Do zero aos testes ponta a ponta (E2E) e automações de navegador em produção. Aprenda a arquitetura, locators modernos, projetos reais, comandos CLI essenciais e como ele se compara a outras ferramentas.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="#testes" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-600/25 transition">
+              Começar pelos Testes
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </a>
+            <a href="#automacao" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold text-sm transition">
+              Ver Exemplos Prontos
+            </a>
+          </div>
+
+          <!-- Quick 4 Pills -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+            <div class="p-3 rounded-xl bg-white/70 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+              <div class="text-xs text-slate-500 dark:text-slate-400">Motores</div>
+              <div class="font-semibold text-sm text-slate-900 dark:text-white mt-0.5">Chromium, Firefox, WebKit</div>
+            </div>
+            <div class="p-3 rounded-xl bg-white/70 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+              <div class="text-xs text-slate-500 dark:text-slate-400">Estabilidade</div>
+              <div class="font-semibold text-sm text-slate-900 dark:text-white mt-0.5">Auto-Wait Nativo</div>
+            </div>
+            <div class="p-3 rounded-xl bg-white/70 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+              <div class="text-xs text-slate-500 dark:text-slate-400">Isolamento</div>
+              <div class="font-semibold text-sm text-slate-900 dark:text-white mt-0.5">BrowserContexts</div>
+            </div>
+            <div class="p-3 rounded-xl bg-white/70 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+              <div class="text-xs text-slate-500 dark:text-slate-400">Produtividade</div>
+              <div class="font-semibold text-sm text-slate-900 dark:text-white mt-0.5">Codegen &amp; Trace</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Code Card -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900 shadow-2xl">
+            <div class="flex items-center justify-between px-4 py-2.5 bg-slate-800/90 border-b border-slate-700/80">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                <span class="ml-2 text-xs font-mono text-slate-400">quick-start.js</span>
+              </div>
+              <button data-copy-target="hero-code" class="copy-btn text-xs text-slate-300 hover:text-white bg-slate-700/70 hover:bg-slate-700 px-2.5 py-1 rounded-md transition">Copiar</button>
+            </div>
+            <pre id="hero-code" class="p-4 sm:p-5 text-xs sm:text-sm font-mono leading-relaxed overflow-x-auto text-slate-200"><code><span class="code-cm">// 1. Instale em segundos no terminal:</span>
+<span class="code-cm">// npm init playwright@latest</span>
+
+<span class="code-kw">const</span> { chromium } = <span class="code-fn">require</span>(<span class="code-str">'playwright'</span>);
+
+(<span class="code-kw">async</span> () =&gt; {
+  <span class="code-kw">const</span> browser = <span class="code-kw">await</span> chromium.<span class="code-fn">launch</span>({ headless: <span class="code-kw">true</span> });
+  <span class="code-kw">const</span> page = <span class="code-kw">await</span> browser.<span class="code-fn">newPage</span>();
+
+  <span class="code-kw">await</span> page.<span class="code-fn">goto</span>(<span class="code-str">'https://playwright.dev/'</span>);
+  <span class="code-kw">await</span> page.<span class="code-fn">getByRole</span>(<span class="code-str">'link'</span>, { name: <span class="code-str">'Get started'</span> }).<span class="code-fn">click</span>();
+  <span class="code-kw">await</span> page.<span class="code-fn">screenshot</span>({ path: <span class="code-str">'docs.png'</span> });
+
+  <span class="code-kw">await</span> browser.<span class="code-fn">close</span>();
+})();</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-24">
+
+    <!-- MÓDULO 1: HISTÓRIA -->
+    <section id="historia" class="scroll-mt-24 space-y-10">
+      <div class="space-y-3 max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Módulo 01</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">História e Arquitetura do Playwright</h2>
+        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+          Entender de onde o Playwright veio explica por que ele resolve problemas históricos de testes flaky (instáveis) e lentidão na automação web.
+        </p>
+      </div>
+
+      <!-- Timeline -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <article class="relative p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-emerald-500/40 transition">
+          <div class="inline-block px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-300 mb-3">2017 • Google</div>
+          <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">A Era Puppeteer</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Engenheiros da equipe do Chrome DevTools criam o <strong>Puppeteer</strong>, revolucionando a automação via Chrome DevTools Protocol (CDP), mas restrito inicialmente ao Chromium.
+          </p>
+        </article>
+
+        <article class="relative p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-emerald-500/40 transition">
+          <div class="inline-block px-2.5 py-1 rounded-md bg-emerald-500/10 text-xs font-bold text-emerald-600 dark:text-emerald-400 mb-3">Jan 2020 • Microsoft</div>
+          <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">Nasce o Playwright</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Os mesmos criadores principais do Puppeteer juntam-se à Microsoft e lançam o Playwright como projeto open-source, trazendo uma única API para <strong>Chromium, Firefox e WebKit</strong>.
+          </p>
+        </article>
+
+        <article class="relative p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-emerald-500/40 transition">
+          <div class="inline-block px-2.5 py-1 rounded-md bg-indigo-500/10 text-xs font-bold text-indigo-600 dark:text-indigo-400 mb-3">2021 • Runner &amp; Trace</div>
+          <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">@playwright/test</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Chega o test runner próprio com execução paralela por padrão, fixtures isoladas, asserções web-first e o <strong>Trace Viewer</strong> para inspecionar snapshots DOM de falhas em CI.
+          </p>
+        </article>
+
+        <article class="relative p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-emerald-500/40 transition">
+          <div class="inline-block px-2.5 py-1 rounded-md bg-cyan-500/10 text-xs font-bold text-cyan-600 dark:text-cyan-400 mb-3">2023–Hoje • Padrão Moderno</div>
+          <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">UI Mode &amp; Ecossistema</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Com Watch Mode visual (<code>--ui</code>), testes de API integrados, mocking de rede e gerador de código (Codegen), consolidou-se como líder em E2E moderno.
+          </p>
+        </article>
+      </div>
+
+      <!-- Architecture Highlight -->
+      <div class="rounded-2xl bg-gradient-to-br from-slate-900 to-slate-950 text-slate-100 p-6 sm:p-8 border border-slate-800">
+        <div class="grid md:grid-cols-3 gap-6">
+          <div>
+            <h4 class="font-bold text-emerald-400 mb-2 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-md bg-emerald-500/20 flex items-center justify-center text-xs">1</span>
+              Comunicação WebSocket Bidirecional
+            </h4>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Diferente do Selenium clássico (que envia cada comando por requisições HTTP separadas), o Playwright mantém uma conexão WebSocket persistente e rápida com o navegador.
+            </p>
+          </div>
+          <div>
+            <h4 class="font-bold text-emerald-400 mb-2 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-md bg-emerald-500/20 flex items-center justify-center text-xs">2</span>
+              Isolamento com BrowserContext
+            </h4>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Em vez de abrir um processo de navegador pesado por teste, o Playwright cria múltiplos <code>BrowserContext</code> em milissegundos — cada um com cookies, cache e localStorage 100% isolados.
+            </p>
+          </div>
+          <div>
+            <h4 class="font-bold text-emerald-400 mb-2 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-md bg-emerald-500/20 flex items-center justify-center text-xs">3</span>
+              Auto-Waiting Inteligente
+            </h4>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Antes de clicar ou digitar, ele verifica automaticamente se o elemento existe no DOM, está visível, estável (sem animações), habilitado e recebendo eventos — eliminando <code>sleep()</code>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÓDULO 2: TESTES -->
+    <section id="testes" class="scroll-mt-24 space-y-10">
+      <div class="space-y-3 max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Módulo 02</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Testes E2E com @playwright/test</h2>
+        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+          O test runner oficial oferece estrutura limpa, <strong>Locators orientados ao usuário</strong> e asserções que re-tentam automaticamente até a condição ser atendida.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-6">
+        <!-- Card 1: Estrutura de Teste e Locators -->
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden flex flex-col">
+          <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+            <div>
+              <h3 class="font-bold text-slate-900 dark:text-white">1. Anatomia de um Teste &amp; Locators</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Prefira <code>getByRole</code>, <code>getByLabel</code> e <code>getByText</code> no lugar de classes CSS frágeis.</p>
+            </div>
+            <button data-copy-target="code-test-basic" class="copy-btn shrink-0 text-xs font-medium px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/15 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Copiar</button>
+          </div>
+          <pre id="code-test-basic" class="p-5 text-xs sm:text-sm font-mono overflow-x-auto bg-slate-950 text-slate-200 flex-1 leading-relaxed"><code><span class="code-cm">// tests/login.spec.js</span>
+<span class="code-kw">const</span> { test, expect } = <span class="code-fn">require</span>(<span class="code-str">'@playwright/test'</span>);
+
+test.<span class="code-fn">describe</span>(<span class="code-str">'Fluxo de Autenticação'</span>, () =&gt; {
+  test.<span class="code-fn">beforeEach</span>(<span class="code-kw">async</span> ({ page }) =&gt; {
+    <span class="code-kw">await</span> page.<span class="code-fn">goto</span>(<span class="code-str">'https://meu-app.exemplo.com/login'</span>);
+  });
+
+  <span class="code-fn">test</span>(<span class="code-str">'deve autenticar usuário com credenciais válidas'</span>, <span class="code-kw">async</span> ({ page }) =&gt; {
+    <span class="code-kw">await</span> page.<span class="code-fn">getByLabel</span>(<span class="code-str">'E-mail'</span>).<span class="code-fn">fill</span>(<span class="code-str">'ana@empresa.com'</span>);
+    <span class="code-kw">await</span> page.<span class="code-fn">getByPlaceholder</span>(<span class="code-str">'Digite sua senha'</span>).<span class="code-fn">fill</span>(<span class="code-str">'Senha@123'</span>);
+    <span class="code-kw">await</span> page.<span class="code-fn">getByRole</span>(<span class="code-str">'button'</span>, { name: <span class="code-str">'Entrar'</span> }).<span class="code-fn">click</span>();
+
+    <span class="code-cm">// Asserção Web-First (com auto-retry)</span>
+    <span class="code-kw">await</span> <span class="code-fn">expect</span>(page).<span class="code-fn">toHaveURL</span>(<span class="code-str">/.*dashboard/</span>);
+    <span class="code-kw">await</span> <span class="code-fn">expect</span>(page.<span class="code-fn">getByRole</span>(<span class="code-str">'heading'</span>, { name: <span class="code-str">'Bem-vinda, Ana'</span> })).<span class="code-fn">toBeVisible</span>();
+  });
+});</code></pre>
+        </div>
+
+        <!-- Card 2: Mocking de API & Network -->
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden flex flex-col">
+          <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+            <div>
+              <h3 class="font-bold text-slate-900 dark:text-white">2. Interceptação de API &amp; Testes de Contrato</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Simule respostas da API com <code>page.route</code> ou valide endpoints direto via fixture <code>request</code>.</p>
+            </div>
+            <button data-copy-target="code-test-api" class="copy-btn shrink-0 text-xs font-medium px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/15 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Copiar</button>
+          </div>
+          <pre id="code-test-api" class="p-5 text-xs sm:text-sm font-mono overflow-x-auto bg-slate-950 text-slate-200 flex-1 leading-relaxed"><code><span class="code-cm">// tests/api-e-mock.spec.js</span>
+<span class="code-kw">const</span> { test, expect } = <span class="code-fn">require</span>(<span class="code-str">'@playwright/test'</span>);
+
+<span class="code-fn">test</span>(<span class="code-str">'exibe estado vazio quando a API retorna lista vazia'</span>, <span class="code-kw">async</span> ({ page }) =&gt; {
+  <span class="code-kw">await</span> page.<span class="code-fn">route</span>(<span class="code-str">'**/api/produtos'</span>, <span class="code-kw">async</span> (route) =&gt; {
+    <span class="code-kw">await</span> route.<span class="code-fn">fulfill</span>({
+      status: <span class="code-num">200</span>,
+      contentType: <span class="code-str">'application/json'</span>,
+      body: JSON.<span class="code-fn">stringify</span>([]),
+    });
+  });
+
+  <span class="code-kw">await</span> page.<span class="code-fn">goto</span>(<span class="code-str">'/produtos'</span>);
+  <span class="code-kw">await</span> <span class="code-fn">expect</span>(page.<span class="code-fn">getByText</span>(<span class="code-str">'Nenhum produto encontrado'</span>)).<span class="code-fn">toBeVisible</span>();
+});
+
+<span class="code-fn">test</span>(<span class="code-str">'testa endpoint REST diretamente sem abrir browser'</span>, <span class="code-kw">async</span> ({ request }) =&gt; {
+  <span class="code-kw">const</span> res = <span class="code-kw">await</span> request.<span class="code-fn">post</span>(<span class="code-str">'https://api.exemplo.com/leads'</span>, {
+    data: { nome: <span class="code-str">'Carlos'</span>, email: <span class="code-str">'carlos@teste.com'</span> }
+  });
+  <span class="code-fn">expect</span>(res.<span class="code-fn">ok</span>()).<span class="code-fn">toBeTruthy</span>();
+  <span class="code-kw">const</span> json = <span class="code-kw">await</span> res.<span class="code-fn">json</span>();
+  <span class="code-fn">expect</span>(json.id).<span class="code-fn">toBeDefined</span>();
+});</code></pre>
+        </div>
+      </div>
+
+      <!-- Guia Rápido de Locators e Config -->
+      <div class="grid lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
+          <h3 class="font-bold text-lg text-slate-900 dark:text-white">Hierarquia de Locators Recomendada</h3>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-start gap-3">
+              <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-mono text-xs font-semibold shrink-0">1º</span>
+              <div><code class="font-mono font-semibold text-slate-900 dark:text-white">getByRole()</code> — Acessibilidade real (botões, links, títulos, inputs). Mais resiliente.</div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-mono text-xs font-semibold shrink-0">2º</span>
+              <div><code class="font-mono font-semibold text-slate-900 dark:text-white">getByLabel() / getByPlaceholder()</code> — Ideal para campos de formulário.</div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-mono text-xs font-semibold shrink-0">3º</span>
+              <div><code class="font-mono font-semibold text-slate-900 dark:text-white">getByText()</code> — Ótimo para validar mensagens, alertas e conteúdos estáticos.</div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400 font-mono text-xs font-semibold shrink-0">4º</span>
+              <div><code class="font-mono font-semibold text-slate-900 dark:text-white">getByTestId()</code> — Use <code>data-testid</code> quando o texto varia ou há ambiguidade.</div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-600 dark:text-rose-400 font-mono text-xs font-semibold shrink-0">Evite</span>
+              <div>Seletores CSS profundos (<code>div &gt; ul &gt; li:nth-child(3)</code>) ou XPath acoplados ao layout.</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden flex flex-col">
+          <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+            <div>
+              <h3 class="font-bold text-slate-900 dark:text-white">3. Configuração Essencial (<code>playwright.config.js</code>)</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Define múltiplos navegadores, URL base, tentativas em CI e gravação de Trace.</p>
+            </div>
+            <button data-copy-target="code-test-config" class="copy-btn shrink-0 text-xs font-medium px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/15 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Copiar</button>
+          </div>
+          <pre id="code-test-config" class="p-5 text-xs sm:text-sm font-mono overflow-x-auto bg-slate-950 text-slate-200 flex-1 leading-relaxed"><code><span class="code-kw">const</span> { defineConfig, devices } = <span class="code-fn">require</span>(<span class="code-str">'@playwright/test'</span>);
+
+module.exports = <span class="code-fn">defineConfig</span>({
+  testDir: <span class="code-str">'./tests'</span>,
+  fullyParallel: <span class="code-kw">true</span>,
+  retries: process.env.CI ? <span class="code-num">2</span> : <span class="code-num">0</span>,
+  reporter: [[<span class="code-str">'html'</span>], [<span class="code-str">'list'</span>]],
+  use: {
+    baseURL: <span class="code-str">'http://localhost:3000'</span>,
+    trace: <span class="code-str">'on-first-retry'</span>, <span class="code-cm">// grava timeline detalhada se falhar</span>
+    screenshot: <span class="code-str">'only-on-failure'</span>,
+  },
+  projects: [
+    { name: <span class="code-str">'chromium'</span>, use: { ...devices[<span class="code-str">'Desktop Chrome'</span>] } },
+    { name: <span class="code-str">'firefox'</span>,  use: { ...devices[<span class="code-str">'Desktop Firefox'</span>] } },
+    { name: <span class="code-str">'mobile'</span>,   use: { ...devices[<span class="code-str">'iPhone 14'</span>] } },
+  ],
+});</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÓDULO 3: PROJETOS PRÁTICOS -->
+    <section id="projetos" class="scroll-mt-24 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-3 max-w-3xl">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Módulo 03</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Projetos Práticos Completos</h2>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+            Estruturas reais usadas em equipes de engenharia e automação para organizar código escalável, reaproveitar sessões e processar tarefas em lote.
+          </p>
+        </div>
+      </div>
+
+      <!-- Tabs Selector -->
+      <div class="flex flex-wrap gap-2 border-b border-slate-200 dark:border-slate-800 pb-3" role="tablist">
+        <button class="project-tab active px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-600 text-white shadow-sm transition" data-project="proj-pom">
+          🛒 Projeto 1: E-commerce com Page Object Model
+        </button>
+        <button class="project-tab px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/40 transition" data-project="proj-auth">
+          🔐 Projeto 2: Login Único com StorageState
+        </button>
+        <button class="project-tab px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/40 transition" data-project="proj-monitor">
+          📊 Projeto 3: Monitor de Performance &amp; PDF em Lote
+        </button>
+      </div>
+
+      <!-- Projeto 1 -->
+      <div id="proj-pom" class="project-panel grid lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
+          <div class="inline-flex px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-bold">Arquitetura POM</div>
+          <h3 class="text-xl font-bold text-slate-900 dark:text-white">E-commerce com Page Object Model</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Encapsula os seletores e ações da página em uma classe dedicada. Se o botão de checkout mudar no futuro, você altera em apenas um arquivo.
+          </p>
+          <div class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800/70 font-mono text-xs text-slate-700 dark:text-slate-300 space-y-1">
+            <div>📁 projeto-ecommerce/</div>
+            <div class="pl-3">├── 📁 pages/CartPage.js</div>
+            <div class="pl-3">├── 📁 tests/checkout.spec.js</div>
+            <div class="pl-3">└── 📄 playwright.config.js</div>
+          </div>
+        </div>
+        <div class="lg:col-span-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-950 overflow-hidden">
+          <div class="px-5 py-3 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+            <span class="text-xs font-mono text-slate-400">pages/CartPage.js &amp; tests/checkout.spec.js</span>
+            <button data-copy-target="code-proj-pom" class="copy-btn text-xs font-medium px-3 py-1 rounded-md bg-slate-800 text-slate-300 hover:text-white transition">Copiar</button>
+          </div>
+          <pre id="code-proj-pom" class="p-5 text-xs sm:text-sm font-mono overflow-x-auto text-slate-200 leading-relaxed"><code><span class="code-cm">// --- pages/CartPage.js ---</span>
+<span class="code-kw">class</span> <span class="code-fn">CartPage</span> {
+  <span class="code-fn">constructor</span>(page) {
+    <span class="code-kw">this</span>.page = page;
+    <span class="code-kw">this</span>.searchInput = page.<span class="code-fn">getByPlaceholder</span>(<span class="code-str">'Buscar produtos...'</span>);
+    <span class="code-kw">this</span>.cartBadge   = page.<span class="code-fn">getByTestId</span>(<span class="code-str">'cart-count'</span>);
+    <span class="code-kw">this</span>.checkoutBtn = page.<span class="code-fn">getByRole</span>(<span class="code-str">'button'</span>, { name: <span class="code-str">'Finalizar Compra'</span> });
+  }
+
+  <span class="code-kw">async</span> <span class="code-fn">searchAndAdd</span>(productName) {
+    <span class="code-kw">await</span> <span class="code-kw">this</span>.searchInput.<span class="code-fn">fill</span>(productName);
+    <span class="code-kw">await</span> <span class="code-kw">this</span>.searchInput.<span class="code-fn">press</span>(<span class="code-str">'Enter'</span>);
+    <span class="code-kw">await</span> <span class="code-kw">this</span>.page.<span class="code-fn">getByRole</span>(<span class="code-str">'button'</span>, { name: <span class="code-str">`Adicionar ${productName}`</span> }).<span class="code-fn">click</span>();
+  }
+}
+module.exports = { CartPage };
+
+<span class="code-cm">// --- tests/checkout.spec.js ---</span>
+<span class="code-kw">const</span> { test, expect } = <span class="code-fn">require</span>(<span class="code-str">'@playwright/test'</span>);
+<span class="code-kw">const</span> { CartPage } = <span class="code-fn">require</span>(<span class="code-str">'../pages/CartPage'</span>);
+
+<span class="code-fn">test</span>(<span class="code-str">'adiciona notebook ao carrinho e avança para pagamento'</span>, <span class="code-kw">async</span> ({ page }) =&gt; {
+  <span class="code-kw">const</span> cart = <span class="code-kw">new</span> <span class="code-fn">CartPage</span>(page);
+  <span class="code-kw">await</span> page.<span class="code-fn">goto</span>(<span class="code-str">'https://loja.exemplo.com'</span>);
+  <span class="code-kw">await</span> cart.<span class="code-fn">searchAndAdd</span>(<span class="code-str">'Notebook Pro'</span>);
+
+  <span class="code-kw">await</span> <span class="code-fn">expect</span>(cart.cartBadge).<span class="code-fn">toHaveText</span>(<span class="code-str">'1'</span>);
+  <span class="code-kw">await</span> cart.checkoutBtn.<span class="code-fn">click</span>();
+  <span class="code-kw">await</span> <span class="code-fn">expect</span>(page).<span class="code-fn">toHaveURL</span>(<span class="code-str">/checkout/</span>);
+});</code></pre>
+        </div>
+      </div>
+
+      <!-- Projeto 2 -->
+      <div id="proj-auth" class="project-panel hidden grid lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
+          <div class="inline-flex px-2.5 py-1 rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-xs font-bold">Alta Performance</div>
+          <h3 class="text-xl font-bold text-slate-900 dark:text-white">Autenticação Persistente (storageState)</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Fazer login via UI antes de cada um dos 100 testes desperdiça minutos. Com <code>storageState</code>, o Playwright faz login <strong>1 única vez</strong>, salva cookies/tokens e injeta nos demais testes instantaneamente.
+          </p>
+          <ul class="text-xs text-slate-600 dark:text-slate-400 space-y-2 list-disc list-inside">
+            <li>Adicione <code>.auth/</code> ao seu <code>.gitignore</code></li>
+            <li>Configure <code>dependencies: ['setup']</code> no config</li>
+            <li>Funciona com JWT, cookies e localStorage</li>
+          </ul>
+        </div>
+        <div class="lg:col-span-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-950 overflow-hidden">
+          <div class="px-5 py-3 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+            <span class="text-xs font-mono text-slate-400">tests/auth.setup.js &amp; uso nos testes</span>
+            <button data-copy-target="code-proj-auth" class="copy-btn text-xs font-medium px-3 py-1 rounded-md bg-slate-800 text-slate-300 hover:text-white transition">Copiar</button>
+          </div>
+          <pre id="code-proj-auth" class="p-5 text-xs sm:text-sm font-mono overflow-x-auto text-slate-200 leading-relaxed"><code><span class="code-cm">// --- tests/auth.setup.js ---</span>
+<span class="code-kw">const</span> { test: setup, expect } = <span class="code-fn">require</span>(<span class="code-str">'@playwright/test'</span>);
+
+<span class="code-kw">const</span> authFile = <span class="code-str">'playwright/.auth/user.json'</span>;
+
+<span class="code-fn">setup</span>(<span class="code-str">'autenticar usuário padrão'</span>, <span class="code-kw">async</span> ({ page }) =&gt; {
+  <span class="code-kw">await</span> page.<span class="code-fn">goto</span>(<span class="code-str">'https://app.exemplo.com/login'</span>);
+  <span class="code-kw">await</span> page.<span class="code-fn">getByLabel</span>(<span class="code-str">'Usuário'</span>).<span class="code-fn">fill</span>(<span class="code-str">'admin@exemplo.com'</span>);
+  <span class="code-kw">await</span> page.<span class="code-fn">getByLabel</span>(<span class="code-str">'Senha'</span>).<span class="code-fn">fill</span>(process.env.TEST_PASSWORD);
+  <span class="code-kw">await</span> page.<span class="code-fn">getByRole</span>(<span class="code-str">'button'</span>, { name: <span class="code-str">'Entrar'</span> }).<span class="code-fn">click</span>();
+
+  <span class="code-kw">await</span> <span class="code-fn">expect</span>(page.<span class="code-fn">getByText</span>(<span class="code-str">'Painel'</span>)).<span class="code-fn">toBeVisible</span>();
+  <span class="code-cm">// Salva cookies e localStorage para reutilizar</span>
+  <span class="code-kw">await</span> page.<span class="code-fn">context</span>().<span class="code-fn">storageState</span>({ path: authFile });
+});
+
+<span class="code-cm">// --- playwright.config.js (trecho de projetos) ---</span>
+<span class="code-cm">// projects: [</span>
+<span class="code-cm">//   { name: 'setup', testMatch: /.*\.setup\.js/ },</span>
+<span class="code-cm">//   {</span>
+<span class="code-cm">//     name: 'chromium',</span>
+<span class="code-cm">//     dependencies: ['setup'],</span>
+<span class="code-cm">//     use: { storageState: 'playwright/.auth/user.json' },</span>
+<span class="code-cm">//   }</span>
+<span class="code-cm">// ]</span></code></pre>
+        </div>
+      </div>
+
+      <!-- Projeto 3 -->
+      <div id="proj-monitor" class="project-panel hidden grid lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
+          <div class="inline-flex px-2.5 py-1 rounded-md bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-xs font-bold">Script Node.js Puro</div>
+          <h3 class="text-xl font-bold text-slate-900 dark:text-white">Monitor de URLs, Métricas &amp; PDF</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Você também pode usar o Playwright como biblioteca (sem test runner) para tarefas operacionais: auditar páginas em paralelo, medir carregamento e gerar relatórios PDF.
+          </p>
+          <div class="text-xs text-slate-500 dark:text-slate-400">
+            Execute com: <code class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">node monitor.js</code>
+          </div>
+        </div>
+        <div class="lg:col-span-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-950 overflow-hidden">
+          <div class="px-5 py-3 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+            <span class="text-xs font-mono text-slate-400">monitor.js</span>
+            <button data-copy-target="code-proj-monitor" class="copy-btn text-xs font-medium px-3 py-1 rounded-md bg-slate-800 text-slate-300 hover:text-white transition">Copiar</button>
+          </div>
+          <pre id="code-proj-monitor" class="p-5 text-xs sm:text-sm font-mono overflow-x-auto text-slate-200 leading-relaxed"><code><span class="code-kw">const</span> { chromium } = <span class="code-fn">require</span>(<span class="code-str">'playwright'</span>);
+
+<span class="code-kw">const</span> urls = [
+  { nome: <span class="code-str">'home'</span>, url: <span class="code-str">'https://playwright.dev'</span> },
+  { nome: <span class="code-str">'docs'</span>, url: <span class="code-str">'https://playwright.dev/docs/intro'</span> },
+];
+
+(<span class="code-kw">async</span> () =&gt; {
+  <span class="code-kw">const</span> browser = <span class="code-kw">await</span> chromium.<span class="code-fn">launch</span>();
+
+  <span class="code-kw">await</span> Promise.<span class="code-fn">all</span>(urls.<span class="code-fn">map</span>(<span class="code-kw">async</span> ({ nome, url }) =&gt; {
+    <span class="code-kw">const</span> context = <span class="code-kw">await</span> browser.<span class="code-fn">newContext</span>();
+    <span class="code-kw">const</span> page = <span class="code-kw">await</span> context.<span class="code-fn">newPage</span>();
+
+    <span class="code-kw">const</span> inicio = Date.<span class="code-fn">now</span>();
+    <span class="code-kw">const</span> response = <span class="code-kw">await</span> page.<span class="code-fn">goto</span>(url, { waitUntil: <span class="code-str">'networkidle'</span> });
+    <span class="code-kw">const</span> tempoMs = Date.<span class="code-fn">now</span>() - inicio;
+
+    console.<span class="code-fn">log</span>(<span class="code-str">`[${nome}] Status: ${response.status()} | Tempo: ${tempoMs}ms`</span>);
+    <span class="code-kw">await</span> page.<span class="code-fn">pdf</span>({ path: <span class="code-str">`relatorio-${nome}.pdf`</span>, format: <span class="code-str">'A4'</span> });
+    <span class="code-kw">await</span> context.<span class="code-fn">close</span>();
+  }));
+
+  <span class="code-kw">await</span> browser.<span class="code-fn">close</span>();
+})();</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÓDULO 4: EXEMPLOS COMUNS DE AUTOMAÇÃO -->
+    <section id="automacao" class="scroll-mt-24 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-3 max-w-3xl">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Módulo 04</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Exemplos Comuns de Automação</h2>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+            Snippets práticos do dia a dia prontos para copiar: formulários, scraping, downloads, modais, iframes e emulação mobile.
+          </p>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap gap-2">
+          <button class="auto-filter active px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white transition" data-filter="all">Todos (8)</button>
+          <button class="auto-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-emerald-500/40 transition" data-filter="forms">Formulários</button>
+          <button class="auto-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-emerald-500/40 transition" data-filter="scraping">Scraping &amp; Rede</button>
+          <button class="auto-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-emerald-500/40 transition" data-filter="files">Arquivos &amp; Mídia</button>
+          <button class="auto-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-emerald-500/40 transition" data-filter="browser">Abas, Iframes &amp; Mobile</button>
+        </div>
+      </div>
+
+      <div id="automation-grid" class="grid md:grid-cols-2 gap-6">
+        <!-- 1. Formulários -->
+        <article data-category="forms" class="auto-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden flex flex-col">
+          <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase text-emerald-600 dark:text-emerald-400">Formulários</span>
+              <h3 class="font-bold text-slate-900 dark:text-white">Preencher Inputs, Select, Checkbox e Radio</h3>
+            </div>
+            <button data-copy-target="auto-1" class="copy-btn text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 hover:text-emerald-500 transition">Copiar</button>
+          </div>
+          <pre id="auto-1" class="p-4 text-xs font-mono overflow-x-auto bg-slate-950 text-slate-200 flex-1 leading-relaxed"><code><span class="code-cm">// Digitação instantânea e limpa</span>
+<span class="code-kw">await</span> page.<span class="code-fn">getByLabel</span>(<span class="code-str">'Nome completo'</span>).<span class="code-fn">fill</span>(<span class="code-str">'Maria Oliveira'</span>);
+
+<span class="code-cm">// Simular digitação tecla por tecla (bom para autocomplete)</span>
+<span class="code-kw">await</span> page.<span class="code-fn">getByPlaceholder</span>(<span class="code-str">'CEP'</span>).<span class="code-fn">pressSequentially</span>(<span class="code-str">'01310100'</span>, { delay: <span class="code-num">80</span> });
+
+<span class="code-cm">// Select dropdown, checkbox e radio button</span>
+<span class="code-kw">await</span> page.<span class="code-fn">getByLabel</span>(<span class="code-str">'Estado'</span>).<span class="code-fn">selectOption</span>(<span class="code-str">'SP'</span>);
+<span class="code-kw">await</span> page.<span class="code-fn">getByLabel</span>(<span class="code-str">'Aceito os termos'</span>).<span class="code-fn">check</span>();
+<span class="code-kw">await</span> page.<span class="code-fn">getByLabel</span>(<span class="code-str">'Plano Anual'</span>).<span class="code-fn">check</span>();
+<span class="code-kw">await</span> page.<span class="code-fn">getByRole</span>(<span class="code-str">'button'</span>, { name: <span class="code-str">'Enviar'</span> }).<span class="code-fn">click</span>();</code></pre>
+        </article>
+
+        <!-- 2. Web Scraping -->
+        <article data-category="scraping" class="auto-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden flex flex-col">
+          <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase text-cyan-600 dark:text-cyan-400">Scraping &amp; Rede</span>
+              <h3 class="font-bold text-slate-900 dark:text-white">Extrair Dados de Listas / Tabelas e Salvar JSON</h3>
+            </div>
+            <button data-copy-target="auto-2" class="copy-btn text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 hover:text-emerald-500 transition">Copiar</button>
+          </div>
+          <pre id="auto-2" class="p-4 text-xs font-mono overflow-x-auto bg-slate-950 text-slate-200 flex-1 leading-relaxed"><code><span class="code-kw">const</span> fs = <span class="code-fn">require</span>(<span class="code-str">'fs'</span>);
+
+<span class="code-kw">await</span> page.<span class="code-fn">goto</span>(<span class="code-str">'https://catalogo.exemplo.com'</span>);
+<span class="code-kw">const</span> cards = page.<span class="code-fn">locator</span>(<span class="code-str">'.produto-card'</span>);
+<span class="code-kw">await</span> cards.<span class="code-fn">first</span>().<span class="code-fn">waitFor</span>();
+
+<span class="code-kw">const</span> itens = [];
+<span class="code-kw">for</span> (<span class="code-kw">const</span> card <span class="code-kw">of await</span> cards.<span class="code-fn">all</span>()) {
+  itens.<span class="code-fn">push</span>({
+    titulo: (<span class="code-kw">await</span> card.<span class="code-fn">locator</span>(<span class="code-str">'h2'</span>).<span class="code-fn">textContent</span>()).<span class="code-fn">trim</span>(),
+    preco:  (<span class="code-kw">await</span> card.<span class="code-fn">locator</span>(<span class="code-str">'.preco'</span>).<span class="code-fn">textContent</span>()).<span class="code-fn">trim</span>(),
+  });
+}
+
+fs.<span class="code-fn">writeFileSync</span>(<span class="code-str">'produtos.json'</span>, JSON.<span class="code-fn">stringify</span>(itens, <span class="code-kw">null</span>, <span class="code-num">2</span>));</code></pre>
+        </article>
+
+        <!-- 3. Upload & Download -->
+        <article data-category="files" class="auto-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden flex flex-col">
+          <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase text-amber-600 dark:text-amber-400">Arquivos &amp; Mídia</span>
+              <h3 class="font-bold text-slate-900 dark:text-white">Upload e Download de Arquivos</h3>
+            </div>
+            <button data-copy-target="auto-3" class="copy-btn text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 hover:text-emerald-500 transition">Copiar</button>
+          </div>
+          <pre id="auto-3" class="p-4 text-xs font-mono overflow-x-auto bg-slate-950 text-slate-200 flex-1 leading-relaxed"><code><span class="code-cm">// Upload direto em &lt;input type="file"&gt;</span>
+<span class="code-kw">await</span> page.<span class="code-fn">getByLabel</span>(<span class="code-str">'Enviar nota fiscal'</span>).<span class="code-fn">setInputFiles</span>(<span class="code-str">'./docs/nota.pdf'</span>);
+
+<span class="code-cm">// Capturar download iniciado por um clique</span>
+<span class="code-kw">const</span> downloadPromise = page.<span class="code-fn">waitForEvent</span>(<span class="code-str">'download'</span>);
+<span class="code-kw">await</span> page.<span class="code-fn">getByRole</span>(<span class="code-str">'button'</span>, { name: <span class="code-str">'Exportar CSV'</span> }).<span class="code-fn">click</span>();
+<span class="code-kw">const</span> download = <span class="code-kw">await</span> downloadPromise;
+
+<span class="code-kw">await</span> download.<span class="code-fn">saveAs</span>(<span class="code-str">'./downloads/'</span> + download.<span class="code-fn">suggestedFilename</span>());</code></pre>
+        </article>
+
+        <!-- 4. Screenshots & PDF -->
+        <article data-category="files" class="auto-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden flex flex-col">
+          <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase text-amber-600 dark:text-amber-400">Arquivos &amp; Mídia</span>
+              <h3 class="font-bold text-slate-900 dark:text-white">Screenshots (Página / Elemento) e PDF</h3>
+            </div>
+            <button data-copy-target="auto-4" class="copy-btn text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 hover:text-emerald-500 transition">Copiar</button>
+          </div>
+          <pre id="auto-4" class="p-4 text-xs font-mono overflow-x-auto bg-slate-950 text-slate-200 flex-1 leading-relaxed"><code><span class="code-cm">// Capturar página inteira com rolagem</span>
+<span class="code-kw">await</span> page.<span class="code-fn">screenshot</span>({ path: <span class="code-str">'pagina-inteira.png'</span>, fullPage: <span class="code-kw">true</span> });
+
+<span class="code-cm">// Capturar apenas um gráfico ou card específico</span>
+<span class="code-kw">await</span> page.<span class="code-fn">locator</span>(<span class="code-str">'#grafico-vendas'</span>).<span class="code-fn">screenshot</span>({ path: <span class="code-str">'grafico.png'</span> });
+
+<span class="code-cm">// Gerar PDF (funciona no Chromium headless)</span>
+<span class="code-kw">await</span> page.<span class="code-fn">emulateMedia</span>({ media: <span class="code-str">'screen'</span> });
+<span class="code-kw">await</span> page.<span class="code-fn">pdf</span>({ path: <span class="code-str">'fatura.pdf'</span>, format: <span class="code-str">'A4'</span>, printBackground: <span class="code-kw">true</span> });</code></pre>
+        </article>
+
+        <!-- 5. Aguardar Respostas de API -->
+        <article data-category="scraping" class="auto-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden flex flex-col">
+          <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase text-cyan-600 dark:text-cyan-400">Scraping &amp; Rede</span>
+              <h3 class="font-bold text-slate-900 dark:text-white">Esperar Resposta XHR/Fetch Específica</h3>
+            </div>
+            <button data-copy-target="auto-5" class="copy-btn text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 hover:text-emerald-500 transition">Copiar</button>
+          </div>
+          <pre id="auto-5" class="p-4 text-xs font-mono overflow-x-auto bg-slate-950 text-slate-200 flex-1 leading-relaxed"><code><span class="code-cm">// Inicia a escuta ANTES do clique para não perder a resposta</span>
+<span class="code-kw">const</span> [response] = <span class="code-kw">await</span> Promise.<span class="code-fn">all</span>([
+  page.<span class="code-fn">waitForResponse</span>(res =&gt;
+    res.<span class="code-fn">url</span>().<span class="code-fn">includes</span>(<span class="code-str">'/api/relatorio'</span>) &amp;&amp; res.<span class="code-fn">status</span>() === <span class="code-num">200</span>
+  ),
+  page.<span class="code-fn">getByRole</span>(<span class="code-str">'button'</span>, { name: <span class="code-str">'Gerar Dados'</span> }).<span class="code-fn">click</span>(),
+]);
+
+<span class="code-kw">const</span> dados = <span class="code-kw">await</span> response.<span class="code-fn">json</span>();
+console.<span class="code-fn">log</span>(<span class="code-str">'Total retornado pela API:'</span>, dados.length);</code></pre>
+        </article>
+
+        <!-- 6. Popups, Novas Abas e Alertas -->
+        <article data-category="browser" class="auto-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden flex flex-col">
+          <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase text-indigo-600 dark:text-indigo-400">Abas, Iframes &amp; Mobile</span>
+              <h3 class="font-bold text-slate-900 dark:text-white">Alertas (<code>dialog</code>) e Novas Abas (<code>popup</code>)</h3>
+            </div>
+            <button data-copy-target="auto-6" class="copy-btn text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 hover:text-emerald-500 transition">Copiar</button>
+          </div>
+          <pre id="auto-6" class="p-4 text-xs font-mono overflow-x-auto bg-slate-950 text-slate-200 flex-1 leading-relaxed"><code><span class="code-cm">// Aceitar automaticamente window.confirm / alert</span>
+page.<span class="code-fn">once</span>(<span class="code-str">'dialog'</span>, <span class="code-kw">async</span> dialog =&gt; {
+  console.<span class="code-fn">log</span>(dialog.<span class="code-fn">message</span>());
+  <span class="code-kw">await</span> dialog.<span class="code-fn">accept</span>();
+});
+
+<span class="code-cm">// Capturar link que abre em nova aba (target="_blank")</span>
+<span class="code-kw">const</span> [novaAba] = <span class="code-kw">await</span> Promise.<span class="code-fn">all</span>([
+  page.<span class="code-fn">waitForEvent</span>(<span class="code-str">'popup'</span>),
+  page.<span class="code-fn">getByRole</span>(<span class="code-str">'link'</span>, { name: <span class="code-str">'Abrir Recibo'</span> }).<span class="code-fn">click</span>(),
+]);
+<span class="code-kw">await</span> novaAba.<span class="code-fn">waitForLoadState</span>();
+console.<span class="code-fn">log</span>(<span class="code-kw">await</span> novaAba.<span class="code-fn">title</span>());</code></pre>
+        </article>
+
+        <!-- 7. Iframes e Shadow DOM -->
+        <article data-category="browser" class="auto-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden flex flex-col">
+          <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase text-indigo-600 dark:text-indigo-400">Abas, Iframes &amp; Mobile</span>
+              <h3 class="font-bold text-slate-900 dark:text-white">Interagir com Iframes e Shadow DOM</h3>
+            </div>
+            <button data-copy-target="auto-7" class="copy-btn text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 hover:text-emerald-500 transition">Copiar</button>
+          </div>
+          <pre id="auto-7" class="p-4 text-xs font-mono overflow-x-auto bg-slate-950 text-slate-200 flex-1 leading-relaxed"><code><span class="code-cm">// Iframe (ex.: widget de pagamento ou embed)</span>
+<span class="code-kw">const</span> frame = page.<span class="code-fn">frameLocator</span>(<span class="code-str">'iframe[title="Pagamento"]'</span>);
+<span class="code-kw">await</span> frame.<span class="code-fn">getByPlaceholder</span>(<span class="code-str">'Número do cartão'</span>).<span class="code-fn">fill</span>(<span class="code-str">'4242...'</span>);
+<span class="code-kw">await</span> frame.<span class="code-fn">getByRole</span>(<span class="code-str">'button'</span>, { name: <span class="code-str">'Pagar'</span> }).<span class="code-fn">click</span>();
+
+<span class="code-cm">// Shadow DOM aberto é atravessado automaticamente!</span>
+<span class="code-kw">await</span> page.<span class="code-fn">locator</span>(<span class="code-str">'meu-web-component button'</span>).<span class="code-fn">click</span>();</code></pre>
+        </article>
+
+        <!-- 8. Emulação Mobile & Geolocalização -->
+        <article data-category="browser" class="auto-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden flex flex-col">
+          <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase text-indigo-600 dark:text-indigo-400">Abas, Iframes &amp; Mobile</span>
+              <h3 class="font-bold text-slate-900 dark:text-white">Emulação Mobile, Dark Mode e Geolocalização</h3>
+            </div>
+            <button data-copy-target="auto-8" class="copy-btn text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 hover:text-emerald-500 transition">Copiar</button>
+          </div>
+          <pre id="auto-8" class="p-4 text-xs font-mono overflow-x-auto bg-slate-950 text-slate-200 flex-1 leading-relaxed"><code><span class="code-kw">const</span> { chromium, devices } = <span class="code-fn">require</span>(<span class="code-str">'playwright'</span>);
+
+<span class="code-kw">const</span> browser = <span class="code-kw">await</span> chromium.<span class="code-fn">launch</span>();
+<span class="code-kw">const</span> context = <span class="code-kw">await</span> browser.<span class="code-fn">newContext</span>({
+  ...devices[<span class="code-str">'Pixel 7'</span>],
+  locale: <span class="code-str">'pt-BR'</span>,
+  colorScheme: <span class="code-str">'dark'</span>,
+  permissions: [<span class="code-str">'geolocation'</span>],
+  geolocation: { latitude: <span class="code-num">-23.5505</span>, longitude: <span class="code-num">-46.6333</span> },
+});</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <!-- MÓDULO 5: COMANDOS UTILIZADOS NO PROMPT (CLI) -->
+    <section id="comandos" class="scroll-mt-24 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-3 max-w-3xl">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Módulo 05</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Comandos Utilizados no Prompt (Terminal / CLI)</h2>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+            Referência rápida dos comandos <code>npm</code> e <code>npx playwright</code> mais usados no terminal (PowerShell, Bash, Zsh ou pipelines CI).
+          </p>
+        </div>
+        <div class="w-full md:w-72">
+          <input id="cli-search" type="search" placeholder="Filtrar comando (ex: codegen, ui, trace)..." class="w-full px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Categoria 1: Setup -->
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-4">
+          <h3 class="font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Instalação e Browsers
+          </h3>
+          <div class="space-y-3 cli-list">
+            <div class="cli-item p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
+              <div class="flex items-center justify-between gap-2">
+                <code class="text-xs sm:text-sm font-mono text-emerald-600 dark:text-emerald-400 font-semibold">npm init playwright@latest</code>
+                <button data-copy-text="npm init playwright@latest" class="copy-btn text-xs px-2 py-1 rounded bg-slate-200 dark:bg-slate-800 hover:text-emerald-500">Copiar</button>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Cria um projeto Playwright completo com wizard interativo (JS/TS, pasta tests, GitHub Actions).</p>
+            </div>
+
+            <div class="cli-item p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
+              <div class="flex items-center justify-between gap-2">
+                <code class="text-xs sm:text-sm font-mono text-emerald-600 dark:text-emerald-400 font-semibold">npm i playwright</code>
+                <button data-copy-text="npm i playwright" class="copy-btn text-xs px-2 py-1 rounded bg-slate-200 dark:bg-slate-800 hover:text-emerald-500">Copiar</button>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Instala apenas a biblioteca para scripts de automação/scraping (sem test runner).</p>
+            </div>
+
+            <div class="cli-item p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
+              <div class="flex items-center justify-between gap-2">
+                <code class="text-xs sm:text-sm font-mono text-emerald-600 dark:text-emerald-400 font-semibold">npx playwright install</code>
+                <button data-copy-text="npx playwright install" class="copy-btn text-xs px-2 py-1 rounded bg-slate-200 dark:bg-slate-800 hover:text-emerald-500">Copiar</button>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Baixa os binários compatíveis de Chromium, Firefox e WebKit. Use <code>install chromium</code> para baixar só um.</p>
+            </div>
+
+            <div class="cli-item p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
+              <div class="flex items-center justify-between gap-2">
+                <code class="text-xs sm:text-sm font-mono text-emerald-600 dark:text-emerald-400 font-semibold">npx playwright install --with-deps</code>
+                <button data-copy-text="npx playwright install --with-deps" class="copy-btn text-xs px-2 py-1 rounded bg-slate-200 dark:bg-slate-800 hover:text-emerald-500">Copiar</button>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Instala browsers + dependências de sistema operacional (indispensável em containers Linux/CI).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Categoria 2: Execução -->
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-4">
+          <h3 class="font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span> Execução de Testes
+          </h3>
+          <div class="space-y-3 cli-list">
+            <div class="cli-item p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
+              <div class="flex items-center justify-between gap-2">
+                <code class="text-xs sm:text-sm font-mono text-indigo-600 dark:text-indigo-400 font-semibold">npx playwright test</code>
+                <button data-copy-text="npx playwright test" class="copy-btn text-xs px-2 py-1 rounded bg-slate-200 dark:bg-slate-800 hover:text-emerald-500">Copiar</button>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Executa toda a suíte de testes em modo headless e paralelo.</p>
+            </div>
+
+            <div class="cli-item p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
+              <div class="flex items-center justify-between gap-2">
+                <code class="text-xs sm:text-sm font-mono text-indigo-600 dark:text-indigo-400 font-semibold">npx playwright test login.spec.js --headed</code>
+                <button data-copy-text="npx playwright test login.spec.js --headed" class="copy-btn text-xs px-2 py-1 rounded bg-slate-200 dark:bg-slate-800 hover:text-emerald-500">Copiar</button>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Roda apenas o arquivo especificado abrindo a janela visível do navegador.</p>
+            </div>
+
+            <div class="cli-item p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
+              <div class="flex items-center justify-between gap-2">
+                <code class="text-xs sm:text-sm font-mono text-indigo-600 dark:text-indigo-400 font-semibold">npx playwright test --project=chromium -g "checkout"</code>
+                <button data-copy-text='npx playwright test --project=chromium -g "checkout"' class="copy-btn text-xs px-2 py-1 rounded bg-slate-200 dark:bg-slate-800 hover:text-emerald-500">Copiar</button>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Filtra testes pelo título (<code>-g</code>) e executa somente no projeto Chromium.</p>
+            </div>
+
+            <div class="cli-item p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
+              <div class="flex items-center justify-between gap-2">
+                <code class="text-xs sm:text-sm font-mono text-indigo-600 dark:text-indigo-400 font-semibold">npx playwright test --workers=1 --retries=2</code>
+                <button data-copy-text="npx playwright test --workers=1 --retries=2" class="copy-btn text-xs px-2 py-1 rounded bg-slate-200 dark:bg-slate-800 hover:text-emerald-500">Copiar</button>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Executa sequencialmente (1 worker) e tenta novamente até 2 vezes se falhar.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Categoria 3: Codegen & Debug -->
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-4">
+          <h3 class="font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Codegen, UI Mode &amp; Debug
+          </h3>
+          <div class="space-y-3 cli-list">
+            <div class="cli-item p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
+              <div class="flex items-center justify-between gap-2">
+                <code class="text-xs sm:text-sm font-mono text-amber-600 dark:text-amber-400 font-semibold">npx playwright test --ui</code>
+                <button data-copy-text="npx playwright test --ui" class="copy-btn text-xs px-2 py-1 rounded bg-slate-200 dark:bg-slate-800 hover:text-emerald-500">Copiar</button>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Abre a interface interativa com timeline, watch mode, console, rede e inspeção de DOM passo a passo.</p>
+            </div>
+
+            <div class="cli-item p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
+              <div class="flex items-center justify-between gap-2">
+                <code class="text-xs sm:text-sm font-mono text-amber-600 dark:text-amber-400 font-semibold">npx playwright test --debug</code>
+                <button data-copy-text="npx playwright test --debug" class="copy-btn text-xs px-2 py-1 rounded bg-slate-200 dark:bg-slate-800 hover:text-emerald-500">Copiar</button>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Inicia o Playwright Inspector para pausar e avançar linha por linha (Step Over).</p>
+            </div>
+
+            <div class="cli-item p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
+              <div class="flex items-center justify-between gap-2">
+                <code class="text-xs sm:text-sm font-mono text-amber-600 dark:text-amber-400 font-semibold">npx playwright codegen https://exemplo.com</code>
+                <button data-copy-text="npx playwright codegen https://exemplo.com" class="copy-btn text-xs px-2 py-1 rounded bg-slate-200 dark:bg-slate-800 hover:text-emerald-500">Copiar</button>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Grava seus cliques e digitações no site e gera automaticamente o script JS com locators recomendados.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Categoria 4: Relatórios e Trace -->
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-4">
+          <h3 class="font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-cyan-500"></span> Relatórios e Trace Viewer
+          </h3>
+          <div class="space-y-3 cli-list">
+            <div class="cli-item p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
+              <div class="flex items-center justify-between gap-2">
+                <code class="text-xs sm:text-sm font-mono text-cyan-600 dark:text-cyan-400 font-semibold">npx playwright show-report</code>
+                <button data-copy-text="npx playwright show-report" class="copy-btn text-xs px-2 py-1 rounded bg-slate-200 dark:bg-slate-800 hover:text-emerald-500">Copiar</button>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Abre o relatório HTML gerado após a execução dos testes no navegador local.</p>
+            </div>
+
+            <div class="cli-item p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
+              <div class="flex items-center justify-between gap-2">
+                <code class="text-xs sm:text-sm font-mono text-cyan-600 dark:text-cyan-400 font-semibold">npx playwright show-trace trace.zip</code>
+                <button data-copy-text="npx playwright show-trace trace.zip" class="copy-btn text-xs px-2 py-1 rounded bg-slate-200 dark:bg-slate-800 hover:text-emerald-500">Copiar</button>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Carrega um arquivo de trace salvo (ex.: de uma falha no GitHub Actions) para depuração pós-morte.</p>
+            </div>
+
+            <div class="cli-item p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
+              <div class="flex items-center justify-between gap-2">
+                <code class="text-xs sm:text-sm font-mono text-cyan-600 dark:text-cyan-400 font-semibold">npx playwright --version</code>
+                <button data-copy-text="npx playwright --version" class="copy-btn text-xs px-2 py-1 rounded bg-slate-200 dark:bg-slate-800 hover:text-emerald-500">Copiar</button>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Exibe a versão instalada da CLI do Playwright para diagnóstico de compatibilidade.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÓDULO 6: SOFTWARES SIMILARES -->
+    <section id="similares" class="scroll-mt-24 space-y-10">
+      <div class="space-y-3 max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Módulo 06</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Softwares Similares e Comparativo</h2>
+        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+          Conheça as principais alternativas ao Playwright no mercado, quando escolher cada uma e os links para suas documentações oficiais.
+        </p>
+      </div>
+
+      <!-- Cards de Alternativas -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Puppeteer -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-4 hover:border-emerald-500/40 transition">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-lg text-slate-900 dark:text-white">Puppeteer</h3>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Google • Node.js</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              O "irmão mais velho" do Playwright. Leve e excelente para scraping, geração de PDFs e automação no Chrome/Chromium (também com suporte crescente a Firefox). Não traz um test runner E2E completo embutido.
+            </p>
+          </div>
+          <a href="https://pptr.dev/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+            Visitar pptr.dev
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+
+        <!-- Cypress -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-4 hover:border-emerald-500/40 transition">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-lg text-slate-900 dark:text-white">Cypress</h3>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">JS/TS • Runner</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Muito popular para front-end por rodar dentro do próprio navegador, oferecendo ótimo debug visual. Porém, possui limitações em múltiplas abas/janelas e menor suporte multi-browser comparado ao Playwright.
+            </p>
+          </div>
+          <a href="https://www.cypress.io/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+            Visitar cypress.io
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+
+        <!-- Selenium -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-4 hover:border-emerald-500/40 transition">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-lg text-slate-900 dark:text-white">Selenium WebDriver</h3>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Padrão W3C</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Padrão histórico da indústria com suporte a dezenas de linguagens (Java, Python, C#, JS) e navegadores legados. Requer mais configuração de drivers/esperas manuais que o Playwright.
+            </p>
+          </div>
+          <a href="https://www.selenium.dev/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+            Visitar selenium.dev
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+
+        <!-- WebdriverIO -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-4 hover:border-emerald-500/40 transition">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-lg text-slate-900 dark:text-white">WebdriverIO</h3>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Web &amp; Mobile</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Framework JS/TS extensível baseado em WebDriver e WebDriver BiDi. Grande diferencial: integra-se perfeitamente com <strong>Appium</strong> para testar apps nativos Android e iOS na mesma base.
+            </p>
+          </div>
+          <a href="https://webdriver.io/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+            Visitar webdriver.io
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+
+        <!-- Nightwatch.js -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-4 hover:border-emerald-500/40 transition">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-lg text-slate-900 dark:text-white">Nightwatch.js</h3>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">BrowserStack</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Framework de testes em Node.js mantido com apoio da BrowserStack, oferecendo API limpa, testes de acessibilidade, componentes e integração com grids na nuvem.
+            </p>
+          </div>
+          <a href="https://nightwatchjs.org/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+            Visitar nightwatchjs.org
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+
+        <!-- TestCafe -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-4 hover:border-emerald-500/40 transition">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-lg text-slate-900 dark:text-white">TestCafe</h3>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">Proxy Node.js</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Funciona como um proxy que injeta scripts na página sem depender do WebDriver, facilitando testes rápidos em browsers já instalados na máquina local.
+            </p>
+          </div>
+          <a href="https://testcafe.io/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+            Visitar testcafe.io
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Tabela Comparativa -->
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+          <h3 class="font-bold text-slate-900 dark:text-white">Quadro Comparativo Rápido</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="px-6 py-3.5 font-semibold">Ferramenta</th>
+                <th class="px-6 py-3.5 font-semibold">Navegadores</th>
+                <th class="px-6 py-3.5 font-semibold">Múltiplas Abas / Iframes</th>
+                <th class="px-6 py-3.5 font-semibold">Auto-Wait</th>
+                <th class="px-6 py-3.5 font-semibold">Melhor Uso</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+              <tr class="bg-emerald-500/5">
+                <td class="px-6 py-4 font-bold text-emerald-600 dark:text-emerald-400">Playwright</td>
+                <td class="px-6 py-4">Chromium, Firefox, WebKit</td>
+                <td class="px-6 py-4">Nativo e completo</td>
+                <td class="px-6 py-4">Sim (nativo)</td>
+                <td class="px-6 py-4">E2E moderno, CI paralelo e automação web</td>
+              </tr>
+              <tr>
+                <td class="px-6 py-4 font-semibold text-slate-900 dark:text-white">Puppeteer</td>
+                <td class="px-6 py-4">Chromium / Firefox</td>
+                <td class="px-6 py-4">Sim</td>
+                <td class="px-6 py-4">Parcial</td>
+                <td class="px-6 py-4">Scraping leve, PDFs e automação Chrome</td>
+              </tr>
+              <tr>
+                <td class="px-6 py-4 font-semibold text-slate-900 dark:text-white">Cypress</td>
+                <td class="px-6 py-4">Chromium, Firefox, WebKit (exp.)</td>
+                <td class="px-6 py-4">Limitado (1 aba)</td>
+                <td class="px-6 py-4">Sim</td>
+                <td class="px-6 py-4">Equipes front-end focadas em DX visual</td>
+              </tr>
+              <tr>
+                <td class="px-6 py-4 font-semibold text-slate-900 dark:text-white">Selenium</td>
+                <td class="px-6 py-4">Todos (via WebDriver)</td>
+                <td class="px-6 py-4">Sim</td>
+                <td class="px-6 py-4">Manual (Explicit Waits)</td>
+                <td class="px-6 py-4">Sistemas legados e times multi-linguagem</td>
+              </tr>
+              <tr>
+                <td class="px-6 py-4 font-semibold text-slate-900 dark:text-white">WebdriverIO</td>
+                <td class="px-6 py-4">Todos + Mobile (Appium)</td>
+                <td class="px-6 py-4">Sim</td>
+                <td class="px-6 py-4">Sim</td>
+                <td class="px-6 py-4">Web + Apps nativos Android/iOS</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="text-lg">🎭</span>
+        <span>Manual Playwright JavaScript • Construído com HTML, Tailwind CSS &amp; JS</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="https://playwright.dev/docs/intro" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-500 transition">Docs Oficiais</a>
+        <a href="https://github.com/microsoft/playwright" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-500 transition">GitHub</a>
+        <a href="#topo" class="hover:text-emerald-500 transition">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVITY SCRIPT -->
+  <script>
+    // 1. Theme Toggle (Dark/Light)
+    const htmlEl = document.documentElement;
+    const themeBtn = document.getElementById('theme-toggle');
+    if (localStorage.getItem('pw-theme') === 'light') {
+      htmlEl.classList.remove('dark');
+    }
+    themeBtn.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      localStorage.setItem('pw-theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // 2. Mobile Menu Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // 3. Copy to Clipboard with Toast
+    const toast = document.getElementById('copy-toast');
+    let toastTimeout;
+    function showToast() {
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2200);
+    }
+
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const targetId = btn.getAttribute('data-copy-target');
+        const directText = btn.getAttribute('data-copy-text');
+        const text = directText ?? document.getElementById(targetId)?.innerText ?? '';
+        if (!text) return;
+
+        try {
+          await navigator.clipboard.writeText(text.trim());
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = text.trim();
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+
+        const original = btn.textContent;
+        btn.textContent = 'Copiado!';
+        setTimeout(() => { btn.textContent = original; }, 1400);
+        showToast();
+      });
+    });
+
+    // 4. Project Tabs
+    const projectTabs = document.querySelectorAll('.project-tab');
+    const projectPanels = document.querySelectorAll('.project-panel');
+    projectTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-project');
+        projectTabs.forEach(t => {
+          t.classList.remove('active', 'bg-emerald-600', 'text-white', 'shadow-sm');
+          t.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+        });
+        tab.classList.add('active', 'bg-emerald-600', 'text-white', 'shadow-sm');
+        tab.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+
+        projectPanels.forEach(p => {
+          p.classList.toggle('hidden', p.id !== target);
+        });
+      });
+    });
+
+    // 5. Automation Category Filter
+    const autoFilters = document.querySelectorAll('.auto-filter');
+    const autoCards = document.querySelectorAll('.auto-card');
+    autoFilters.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        autoFilters.forEach(b => {
+          b.classList.remove('active', 'bg-emerald-600', 'text-white');
+          b.classList.add('bg-white', 'dark:bg-slate-900', 'border', 'border-slate-200', 'dark:border-slate-800', 'text-slate-600', 'dark:text-slate-300');
+        });
+        btn.classList.add('active', 'bg-emerald-600', 'text-white');
+        btn.classList.remove('bg-white', 'dark:bg-slate-900', 'border', 'border-slate-200', 'dark:border-slate-800', 'text-slate-600', 'dark:text-slate-300');
+
+        autoCards.forEach(card => {
+          const match = filter === 'all' || card.getAttribute('data-category') === filter;
+          card.classList.toggle('hidden', !match);
+        });
+      });
+    });
+
+    // 6. CLI Search Filter
+    const cliSearch = document.getElementById('cli-search');
+    const cliItems = document.querySelectorAll('.cli-item');
+    cliSearch.addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      cliItems.forEach(item => {
+        const match = !q || item.innerText.toLowerCase().includes(q);
+        item.classList.toggle('hidden', !match);
+      });
+    });
+
+    // 7. Active Navbar Highlight on Scroll
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = Array.from(navLinks).map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
+          });
+        }
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+
+    sections.forEach(sec => observer.observe(sec));
+  </script>
+</body>
+</html>
