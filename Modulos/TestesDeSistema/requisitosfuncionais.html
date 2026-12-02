@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engenharia de Software: Requisitos, Regras de Negócio e Kanban</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#172033',
+                            950: '#0a0f1c'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- Barra de Navegação Superior Fixa -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo / Título da Aula -->
+                <div class="flex items-center gap-3">
+                    <div class="bg-indigo-600 text-white p-2 rounded-xl shadow-sm">
+                        <i data-lucide="layers" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-slate-900 text-base sm:text-lg tracking-tight block leading-none">Engenharia de Software</span>
+                        <span class="text-xs text-slate-500 font-medium">Módulo 01 • Requisitos & Fluxo Ágil</span>
+                    </div>
+                </div>
+
+                <!-- Links de Navegação Desktop -->
+                <nav class="hidden md:flex items-center space-x-1">
+                    <a href="#introducao" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-indigo-600 hover:bg-slate-100 transition">Início</a>
+                    <a href="#requisitos-funcionais" class="px-3 py-2 rounded-lg text-sm font-medium text-blue-600 hover:bg-blue-50 transition">RF</a>
+                    <a href="#requisitos-nao-funcionais" class="px-3 py-2 rounded-lg text-sm font-medium text-purple-600 hover:bg-purple-50 transition">RNF</a>
+                    <a href="#regras-negocio" class="px-3 py-2 rounded-lg text-sm font-medium text-amber-600 hover:bg-amber-50 transition">Regras (RN)</a>
+                    <a href="#quiz-interativo" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-indigo-600 hover:bg-slate-100 transition">Desafio Prático</a>
+                    <a href="#kanban-projetos" class="ml-2 px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm transition flex items-center gap-1.5">
+                        <i data-lucide="kanban" class="w-4 h-4"></i>
+                        Simulador Kanban
+                    </a>
+                </nav>
+
+                <!-- Botão Menu Mobile -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <a href="#introducao" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-100">Início</a>
+            <a href="#requisitos-funcionais" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-blue-600 hover:bg-blue-50">1. Requisitos Funcionais (RF)</a>
+            <a href="#requisitos-nao-funcionais" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-purple-600 hover:bg-purple-50">2. Requisitos Não Funcionais (RNF)</a>
+            <a href="#regras-negocio" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-amber-600 hover:bg-amber-50">3. Regras de Negócio (RN)</a>
+            <a href="#quiz-interativo" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-100">4. Desafio de Classificação</a>
+            <a href="#kanban-projetos" class="mobile-link block px-3 py-2 rounded-lg text-base font-semibold text-indigo-600 bg-indigo-50">5. Gestão de Projetos & Kanban</a>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16 sm:space-y-24">
+
+        <!-- Hero / Introdução -->
+        <section id="introducao" class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 rounded-3xl p-8 sm:p-12 lg:p-16 text-white shadow-xl">
+            <div class="relative z-10 max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold uppercase tracking-wider mb-6">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    Guia Completo e Interativo
+                </div>
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-6">
+                    Do Levantamento de Requisitos à Entrega Ágil com <span class="text-indigo-400">Kanban</span>
+                </h1>
+                <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-8">
+                    Construir software de qualidade começa antes da primeira linha de código. Nesta aula prática, você vai dominar a diferença entre <strong>o que o sistema faz</strong> (RF), <strong>como ele se comporta</strong> (RNF), <strong>as leis da empresa</strong> (RN) e como organizar tudo isso em um fluxo visual eficiente.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#requisitos-funcionais" class="px-6 py-3 rounded-xl bg-white text-slate-900 font-semibold text-sm hover:bg-slate-100 transition shadow-md flex items-center gap-2">
+                        Começar a Aula
+                        <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#kanban-projetos" class="px-6 py-3 rounded-xl bg-indigo-600/80 hover:bg-indigo-600 border border-indigo-400/30 text-white font-semibold text-sm transition flex items-center gap-2">
+                        Ir direto ao Quadro Kanban
+                        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Cards Resumo Rápido no Hero -->
+            <div class="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-4 mt-12 pt-8 border-t border-white/10">
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-4">
+                    <span class="inline-block px-2.5 py-0.5 rounded-md bg-blue-500/20 text-blue-300 text-xs font-bold mb-2">RF</span>
+                    <h3 class="font-semibold text-white text-sm">Requisitos Funcionais</h3>
+                    <p class="text-slate-400 text-xs mt-1">Ações, funcionalidades e serviços que o sistema deve executar.</p>
+                </div>
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-4">
+                    <span class="inline-block px-2.5 py-0.5 rounded-md bg-purple-500/20 text-purple-300 text-xs font-bold mb-2">RNF</span>
+                    <h3 class="font-semibold text-white text-sm">Requisitos Não Funcionais</h3>
+                    <p class="text-slate-400 text-xs mt-1">Qualidade, desempenho, segurança, usabilidade e restrições técnicas.</p>
+                </div>
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-4">
+                    <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300 text-xs font-bold mb-2">RN</span>
+                    <h3 class="font-semibold text-white text-sm">Regras de Negócio</h3>
+                    <p class="text-slate-400 text-xs mt-1">Políticas, cálculos, leis e condições impostas pelo domínio do cliente.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- MÓDULO 1: REQUISITOS FUNCIONAIS (RF) -->
+        <section id="requisitos-funcionais" class="scroll-mt-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-wider mb-3">
+                        Módulo 01 • O Que o Sistema Faz
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Requisitos Funcionais (RF)</h2>
+                </div>
+                <span class="text-sm font-medium text-slate-500 bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-sm">
+                    Pergunta-chave: <strong>"O que o usuário consegue fazer no sistema?"</strong>
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Definição e Características -->
+                <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-6">
+                            <i data-lucide="cpu" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Definição</h3>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                            São declarações de serviços que o sistema deve fornecer, como ele deve reagir a entradas específicas e como deve se comportar em determinadas situações. Se um Requisito Funcional não for implementado, o sistema não cumpre seu propósito básico.
+                        </p>
+                        
+                        <h4 class="font-semibold text-slate-900 text-sm uppercase tracking-wider mb-3">Características Principais</h4>
+                        <ul class="space-y-3 text-sm text-slate-600">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-blue-600 shrink-0 mt-0.5"></i>
+                                <span><strong>Verbos de Ação:</strong> Geralmente descritos com "O sistema deve permitir...", "O usuário pode cadastrar...", "Gerar relatório...".</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-blue-600 shrink-0 mt-0.5"></i>
+                                <span><strong>Testabilidade Direta:</strong> Fácil de verificar com testes funcionais (ex: clicou no botão e salvou no banco).</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-blue-600 shrink-0 mt-0.5"></i>
+                                <span><strong>Foco na Funcionalidade:</strong> Transformam dados de entrada em saídas úteis.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-8 p-4 rounded-2xl bg-blue-50/70 border border-blue-100 text-xs text-blue-900">
+                        <strong>Dica de Ouro:</strong> Pense nos botões, telas, formulários e integrações visíveis que entregam valor direto ao usuário final.
+                    </div>
+                </div>
+
+                <!-- Exemplos Práticos -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Exemplo Contexto 1: E-commerce -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                        <div class="flex items-center gap-3 mb-5">
+                            <div class="p-2.5 rounded-xl bg-slate-100 text-slate-700">
+                                <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900">Cenário A: Plataforma de E-commerce</h3>
+                                <p class="text-xs text-slate-500">Exemplos reais de Requisitos Funcionais</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold shrink-0">RF01</span>
+                                <p class="text-sm text-slate-700"><strong>Busca de Produtos:</strong> O sistema deve permitir que o cliente pesquise produtos por nome, categoria ou faixa de preço.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold shrink-0">RF02</span>
+                                <p class="text-sm text-slate-700"><strong>Carrinho de Compras:</strong> O usuário deve poder adicionar, remover e alterar a quantidade de itens no carrinho antes de finalizar o pedido.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold shrink-0">RF03</span>
+                                <p class="text-sm text-slate-700"><strong>Emissão de Nota Fiscal:</strong> Após a confirmação do pagamento, o sistema deve gerar automaticamente o PDF da Nota Fiscal e enviá-lo por e-mail.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Exemplo Contexto 2: App Bancário -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                        <div class="flex items-center gap-3 mb-5">
+                            <div class="p-2.5 rounded-xl bg-slate-100 text-slate-700">
+                                <i data-lucide="landmark" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900">Cenário B: Aplicativo Bancário (Fintech)</h3>
+                                <p class="text-xs text-slate-500">Exemplos reais de Requisitos Funcionais</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold shrink-0">RF04</span>
+                                <p class="text-sm text-slate-700"><strong>Transferência via Pix:</strong> O cliente deve conseguir realizar transferências instantâneas informando uma chave Pix ou lendo um QR Code.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold shrink-0">RF05</span>
+                                <p class="text-sm text-slate-700"><strong>Extrato Bancário:</strong> O aplicativo deve exibir o histórico de entradas e saídas filtrado por período (7, 15, 30 ou 90 dias).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MÓDULO 2: REQUISITOS NÃO FUNCIONAIS (RNF) -->
+        <section id="requisitos-nao-funcionais" class="scroll-mt-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 text-purple-700 text-xs font-bold uppercase tracking-wider mb-3">
+                        Módulo 02 • Qualidade e Restrições
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Requisitos Não Funcionais (RNF)</h2>
+                </div>
+                <span class="text-sm font-medium text-slate-500 bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-sm">
+                    Pergunta-chave: <strong>"Quão bem e sob quais condições o sistema opera?"</strong>
+                </span>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm mb-8">
+                <div class="max-w-3xl">
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Definição</h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        Os Requisitos Não Funcionais não dizem respeito a uma função específica, mas sim aos <strong>atributos de qualidade</strong>, desempenho, arquitetura e restrições do sistema como um todo. Um sistema pode até funcionar sem atender a um RNF, mas pode ficar lento demais, inseguro ou impossível de usar.
+                    </p>
+                </div>
+
+                <!-- 4 Categorias Principais de RNF -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-8">
+                    <!-- Desempenho -->
+                    <div class="p-5 rounded-2xl bg-purple-50/50 border border-purple-100 hover:border-purple-300 transition">
+                        <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center mb-4">
+                            <i data-lucide="zap" class="w-5 h-5"></i>
+                        </div>
+                        <span class="inline-block px-2 py-0.5 rounded bg-purple-600 text-white text-[11px] font-bold mb-2">RNF01 • Desempenho</span>
+                        <h4 class="font-bold text-slate-900 text-base mb-2">Performance e Velocidade</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-3">Tempo de resposta, vazão de dados e capacidade de processamento simultâneo.</p>
+                        <div class="p-3 rounded-xl bg-white border border-purple-100 text-xs text-slate-700">
+                            <strong>Exemplo:</strong> A busca de produtos deve retornar resultados em menos de <strong>1,5 segundo</strong> mesmo com 10.000 usuários simultâneos.
+                        </div>
+                    </div>
+
+                    <!-- Segurança -->
+                    <div class="p-5 rounded-2xl bg-purple-50/50 border border-purple-100 hover:border-purple-300 transition">
+                        <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center mb-4">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <span class="inline-block px-2 py-0.5 rounded bg-purple-600 text-white text-[11px] font-bold mb-2">RNF02 • Segurança</span>
+                        <h4 class="font-bold text-slate-900 text-base mb-2">Proteção e Conformidade</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-3">Criptografia, controle de acesso, auditoria e adequação à LGPD.</p>
+                        <div class="p-3 rounded-xl bg-white border border-purple-100 text-xs text-slate-700">
+                            <strong>Exemplo:</strong> Todas as senhas devem ser armazenadas com hash <strong>Argon2/Bcrypt</strong> e o tráfego protegido via TLS 1.3.
+                        </div>
+                    </div>
+
+                    <!-- Usabilidade -->
+                    <div class="p-5 rounded-2xl bg-purple-50/50 border border-purple-100 hover:border-purple-300 transition">
+                        <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center mb-4">
+                            <i data-lucide="smartphone" class="w-5 h-5"></i>
+                        </div>
+                        <span class="inline-block px-2 py-0.5 rounded bg-purple-600 text-white text-[11px] font-bold mb-2">RNF03 • Usabilidade</span>
+                        <h4 class="font-bold text-slate-900 text-base mb-2">Experiência e Acessibilidade</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-3">Facilidade de aprendizado, responsividade e padrões de acessibilidade (WCAG).</p>
+                        <div class="p-3 rounded-xl bg-white border border-purple-100 text-xs text-slate-700">
+                            <strong>Exemplo:</strong> A interface deve ser 100% responsiva (mobile-first) e seguir contraste mínimo WCAG AA.
+                        </div>
+                    </div>
+
+                    <!-- Disponibilidade -->
+                    <div class="p-5 rounded-2xl bg-purple-50/50 border border-purple-100 hover:border-purple-300 transition">
+                        <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center mb-4">
+                            <i data-lucide="server" class="w-5 h-5"></i>
+                        </div>
+                        <span class="inline-block px-2 py-0.5 rounded bg-purple-600 text-white text-[11px] font-bold mb-2">RNF04 • Disponibilidade</span>
+                        <h4 class="font-bold text-slate-900 text-base mb-2">Confiabilidade e Uptime</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-3">Tempo em que o sistema permanece no ar e tolerância a falhas.</p>
+                        <div class="p-3 rounded-xl bg-white border border-purple-100 text-xs text-slate-700">
+                            <strong>Exemplo:</strong> O serviço de pagamentos Pix deve garantir disponibilidade (SLA) de <strong>99,95% ao mês</strong> (24/7).
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MÓDULO 3: REGRAS DE NEGÓCIO (RN) -->
+        <section id="regras-negocio" class="scroll-mt-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-wider mb-3">
+                        Módulo 03 • Políticas e Leis do Domínio
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Regras de Negócio (RN)</h2>
+                </div>
+                <span class="text-sm font-medium text-slate-500 bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-sm">
+                    Pergunta-chave: <strong>"Quais condições, cálculos ou leis governam a operação?"</strong>
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Explicação e Diferença -->
+                <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-6">
+                        <i data-lucide="scale" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">O que são Regras de Negócio?</h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                        Regras de Negócio são diretrizes, políticas internas da empresa, leis governamentais ou cálculos matemáticos que definem como o negócio opera — <strong>independentemente de existir um software ou não</strong>. O sistema apenas automatiza e garante o cumprimento dessas regras.
+                    </p>
+
+                    <!-- Box Comparativo: RN vs RF -->
+                    <div class="rounded-2xl bg-amber-50/80 border border-amber-200 p-5">
+                        <h4 class="font-bold text-amber-950 text-sm flex items-center gap-2 mb-3">
+                            <i data-lucide="git-compare" class="w-4 h-4 text-amber-600"></i>
+                            Como diferenciar RN de RF na prática?
+                        </h4>
+                        <div class="space-y-3 text-xs sm:text-sm text-amber-900">
+                            <p>
+                                <span class="font-bold text-blue-700 bg-blue-100 px-1.5 py-0.5 rounded">RF (Ação):</span> "O sistema deve permitir aplicar cupom de desconto no carrinho."
+                            </p>
+                            <p>
+                                <span class="font-bold text-amber-800 bg-amber-200 px-1.5 py-0.5 rounded">RN (Condição):</span> "Cupons de primeira compra concedem <strong>15% de desconto</strong> apenas para pedidos acima de <strong>R$ 100,00</strong> e não são cumulativos com itens em promoção."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exemplos Práticos de RN -->
+                <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                            <i data-lucide="file-check-2" class="w-5 h-5 text-amber-600"></i>
+                            Exemplos Reais de Regras de Negócio
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="px-2.5 py-0.5 rounded-md bg-amber-500 text-white text-xs font-bold">RN01 • Política de Frete</span>
+                                    <span class="text-xs text-slate-400 font-medium">E-commerce</span>
+                                </div>
+                                <p class="text-sm text-slate-700 mt-2">
+                                    Pedidos com valor líquido igual ou superior a <strong>R$ 250,00</strong> para as regiões Sul e Sudeste têm direito a <strong>frete grátis</strong> na modalidade entrega padrão.
+                                </p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="px-2.5 py-0.5 rounded-md bg-amber-500 text-white text-xs font-bold">RN02 • Limite Noturno Pix</span>
+                                    <span class="text-xs text-slate-400 font-medium">Regulação Banco Central</span>
+                                </div>
+                                <p class="text-sm text-slate-700 mt-2">
+                                    Transferências Pix realizadas entre <strong>20h00 e 06h00</strong> para contas não cadastradas como contatos seguros possuem limite máximo de <strong>R$ 1.000,00</strong>.
+                                </p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="px-2.5 py-0.5 rounded-md bg-amber-500 text-white text-xs font-bold">RN03 • Análise de Crédito</span>
+                                    <span class="text-xs text-slate-400 font-medium">Política Financeira</span>
+                                </div>
+                                <p class="text-sm text-slate-700 mt-2">
+                                    O valor da parcela de um empréstimo pessoal não pode comprometer mais do que <strong>30% da renda líquida mensal</strong> comprovada do solicitante.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MÓDULO 4: DESAFIO INTERATIVO DE CLASSIFICAÇÃO -->
+        <section id="quiz-interativo" class="scroll-mt-24">
+            <div class="bg-slate-900 rounded-3xl p-6 sm:p-10 text-white shadow-xl border border-slate-800">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold uppercase tracking-wider mb-2">
+                            Módulo 04 • Teste seus Conhecimentos
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold">Desafio de Classificação: RF, RNF ou RN?</h2>
+                        <p class="text-slate-400 text-sm mt-1">Leia cada cenário abaixo e classifique corretamente para receber feedback imediato.</p>
+                    </div>
+                    <div class="flex items-center gap-4 bg-slate-850 px-5 py-3 rounded-2xl border border-slate-700">
+                        <div>
+                            <span class="text-xs text-slate-400 block">Sua Pontuação</span>
+                            <span id="quiz-score" class="text-2xl font-extrabold text-emerald-400">0 / 6</span>
+                        </div>
+                        <button onclick="resetQuiz()" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition" title="Reiniciar Quiz">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Container das Questões -->
+                <div id="quiz-container" class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-8">
+                    <!-- Renderizado via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- MÓDULO 5: GERENCIAMENTO DE PROJETOS & SIMULADOR KANBAN -->
+        <section id="kanban-projetos" class="scroll-mt-24 pb-12">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold uppercase tracking-wider mb-3">
+                        Módulo 05 • Fluxo de Trabalho Ágil
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Gerenciamento de Projetos & Método Kanban</h2>
+                </div>
+                <span class="text-sm font-medium text-slate-500 bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-sm">
+                    Princípio central: <strong>"Pare de começar e comece a terminar."</strong>
+                </span>
+            </div>
+
+            <!-- Teoria Resumida do Kanban e WIP -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4">
+                        <i data-lucide="eye" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-lg mb-2">1. Visualização do Fluxo</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        No gerenciamento de projetos de software, cada <strong>RF</strong>, <strong>RNF</strong> ou implementação de <strong>RN</strong> vira um cartão de trabalho. O quadro torna visível o que está parado, quem está fazendo o quê e onde estão os gargalos.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mb-4">
+                        <i data-lucide="gauge" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-lg mb-2">2. Limite de WIP (Work in Progress)</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        WIP é a quantidade máxima de tarefas simultâneas permitidas em uma coluna. Limitar o WIP evita sobrecarga da equipe, reduz a troca de contexto e acelera a entrega final. Se o limite estourar, a equipe para de puxar tarefas novas e ajuda a destravar o gargalo!
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+                        <i data-lucide="trending-up" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-lg mb-2">3. Sistema Puxado e Métricas</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Em vez de um gerente "empurrar" tarefas, os desenvolvedores <strong>puxam</strong> o próximo item do Backlog conforme liberam capacidade. Isso permite medir o <em>Lead Time</em> (tempo total do pedido à entrega) e o <em>Throughput</em> (vazão).
+                    </p>
+                </div>
+            </div>
+
+            <!-- SIMULADOR INTERATIVO KANBAN -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-lg overflow-hidden">
+                <!-- Barra de Controle do Simulador -->
+                <div class="bg-slate-900 text-white p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <h3 class="font-bold text-lg">Simulador Prático: Quadro Kanban do Projeto E-commerce / Fintech</h3>
+                        </div>
+                        <p class="text-slate-400 text-xs sm:text-sm mt-1">
+                            Arraste os cartões entre as colunas (ou use as setas <kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-slate-300">←</kbd> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-slate-300">→</kbd> nos cartões no celular) e observe os alertas de <strong>Limite WIP</strong>.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button onclick="openNewTaskModal()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 shadow-sm">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            Novo Cartão
+                        </button>
+                        <button onclick="resetKanban()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-medium transition flex items-center gap-1.5">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            Resetar Quadro
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Banner de Alerta de WIP Dinâmico -->
+                <div id="wip-alert-banner" class="hidden bg-rose-600 text-white px-6 py-3 text-sm font-medium flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-2.5">
+                        <i data-lucide="alert-triangle" class="w-5 h-5 shrink-0"></i>
+                        <span id="wip-alert-text">Alerta de Gargalo: Limite de WIP excedido!</span>
+                    </div>
+                    <span class="text-xs bg-rose-800 px-2.5 py-1 rounded-lg font-semibold shrink-0">Ação Kanban: Destrave antes de puxar mais!</span>
+                </div>
+
+                <!-- Legenda de Tipos de Cartão -->
+                <div class="bg-slate-50 px-6 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
+                    <div class="flex flex-wrap items-center gap-4">
+                        <span class="font-semibold text-slate-500">Legenda dos Cartões:</span>
+                        <span class="inline-flex items-center gap-1.5 font-medium text-blue-700">
+                            <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span> Requisito Funcional (RF)
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 font-medium text-purple-700">
+                            <span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span> Requisito Não Funcional (RNF)
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 font-medium text-amber-700">
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Regra de Negócio (RN)
+                        </span>
+                    </div>
+                    <div class="text-slate-500 font-medium">
+                        Progresso de Entrega: <strong id="kanban-completion-rate" class="text-emerald-600">0%</strong>
+                    </div>
+                </div>
+
+                <!-- Colunas do Quadro Kanban -->
+                <div class="p-4 sm:p-6 overflow-x-auto">
+                    <div id="kanban-board" class="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-5 gap-4 min-w-full">
+                        <!-- Colunas geradas dinamicamente via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-white border-t border-slate-200 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+            <div class="flex items-center gap-2">
+                <i data-lucide="graduation-cap" class="w-5 h-5 text-indigo-600"></i>
+                <span>Material Didático Interativo • Engenharia de Software & Gestão Ágil</span>
+            </div>
+            <p class="text-xs text-slate-400">Pratique movendo os cartões no Kanban e testando os limites de WIP.</p>
+        </div>
+    </footer>
+
+    <!-- Modal para Adicionar Novo Cartão no Kanban -->
+    <div id="new-task-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+            <div class="flex items-center justify-between mb-5">
+                <h3 class="text-lg font-bold text-slate-900">Criar Novo Cartão no Backlog</h3>
+                <button onclick="closeNewTaskModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form id="new-task-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Tipo de Item</label>
+                    <select id="task-type" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="RF">RF - Requisito Funcional</option>
+                        <option value="RNF">RNF - Requisito Não Funcional</option>
+                        <option value="RN">RN - Regra de Negócio</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Título da Tarefa</label>
+                    <input type="text" id="task-title" required placeholder="Ex: Implementar login com biometria" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Descrição / Critério</label>
+                    <textarea id="task-desc" rows="2" required placeholder="Ex: Permitir autenticação via FaceID/TouchID no app mobile." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeNewTaskModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">Cancelar</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm">Adicionar ao Backlog</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts Interativos -->
+    <script>
+        // Inicializar ícones Lucide
+        lucide.createIcons();
+
+        // Menu Mobile Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // ==========================================
+        // MÓDULO 4: DADOS E LÓGICA DO QUIZ
+        // ==========================================
+        const quizQuestions = [
+            {
+                id: 1,
+                scenario: "O sistema deve permitir que o cliente cancele um pedido e solicite o estorno antes que o produto seja despachado pela transportadora.",
+                answer: "RF",
+                explanation: "Correto! É um Requisito Funcional (RF) porque descreve uma ação/funcionalidade direta que o usuário pode executar no sistema."
+            },
+            {
+                id: 2,
+                scenario: "A tela de checkout deve carregar completamente em até 1,2 segundo em conexões 4G, suportando picos de 5.000 compras por minuto na Black Friday.",
+                answer: "RNF",
+                explanation: "Exato! É um Requisito Não Funcional (RNF) de desempenho/escalabilidade, definindo quão rápido e robusto o sistema precisa ser."
+            },
+            {
+                id: 3,
+                scenario: "Clientes categoria 'Ouro' acumulam 2 pontos por real gasto, enquanto clientes 'Básicos' acumulam 1 ponto. Os pontos expiram após 12 meses.",
+                answer: "RN",
+                explanation: "Perfeito! É uma Regra de Negócio (RN), pois define a política comercial e a fórmula de cálculo do programa de fidelidade da empresa."
+            },
+            {
+                id: 4,
+                scenario: "Todos os dados pessoais e bancários armazenados no banco de dados devem ser criptografados com padrão AES-256 em conformidade com a LGPD.",
+                answer: "RNF",
+                explanation: "Isso mesmo! É um Requisito Não Funcional (RNF) de segurança e conformidade técnica."
+            },
+            {
+                id: 5,
+                scenario: "Não é permitido conceder empréstimo consignado para clientes com menos de 6 meses de registro ativo na empresa conveniada.",
+                answer: "RN",
+                explanation: "Muito bem! É uma Regra de Negócio (RN) que impõe uma restrição/política de crédito do domínio financeiro."
+            },
+            {
+                id: 6,
+                scenario: "O administrador do sistema deve poder exportar o relatório mensal de vendas consolidado nos formatos CSV e PDF.",
+                answer: "RF",
+                explanation: "Acertou! Exportar relatórios em CSV/PDF é uma funcionalidade concreta entregue ao usuário (Requisito Funcional - RF)."
+            }
+        ];
+
+        let userAnswers = {};
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            quizQuestions.forEach((q, index) => {
+                const answered = userAnswers[q.id];
+                const isCorrect = answered === q.answer;
+
+                const card = document.createElement('div');
+                card.className = `p-5 sm:p-6 rounded-2xl border transition-all ${
+                    answered 
+                        ? (isCorrect ? 'bg-emerald-950/30 border-emerald-500/40' : 'bg-rose-950/30 border-rose-500/40')
+                        : 'bg-slate-850 border-slate-700/80'
+                }`;
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Cenário #0${index + 1}</span>
+                        ${answered ? `
+                            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${isCorrect ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">
+                                ${isCorrect ? '✓ Acertou' : `✗ Resposta: ${q.answer}`}
+                            </span>
+                        ` : ''}
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-200 leading-relaxed mb-5">"${q.scenario}"</p>
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <button onclick="answerQuiz(${q.id}, 'RF')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border transition ${
+                            answered === 'RF' 
+                                ? 'bg-blue-600 border-blue-400 text-white' 
+                                : 'bg-slate-800 hover:bg-blue-600/20 border-slate-700 hover:border-blue-500/50 text-blue-300'
+                        }">
+                            RF (Funcional)
+                        </button>
+                        <button onclick="answerQuiz(${q.id}, 'RNF')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border transition ${
+                            answered === 'RNF' 
+                                ? 'bg-purple-600 border-purple-400 text-white' 
+                                : 'bg-slate-800 hover:bg-purple-600/20 border-slate-700 hover:border-purple-500/50 text-purple-300'
+                        }">
+                            RNF (Não Func.)
+                        </button>
+                        <button onclick="answerQuiz(${q.id}, 'RN')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border transition ${
+                            answered === 'RN' 
+                                ? 'bg-amber-500 border-amber-300 text-slate-950' 
+                                : 'bg-slate-800 hover:bg-amber-500/20 border-slate-700 hover:border-amber-500/50 text-amber-300'
+                        }">
+                            RN (Regra Neg.)
+                        </button>
+                    </div>
+                    ${answered ? `
+                        <div class="mt-4 p-3.5 rounded-xl text-xs leading-relaxed ${
+                            isCorrect ? 'bg-emerald-900/40 text-emerald-200 border border-emerald-500/30' : 'bg-rose-900/40 text-rose-200 border border-rose-500/30'
+                        }">
+                            ${isCorrect ? q.explanation : `Atenção: Este cenário trata de <strong>${q.answer}</strong>. ${q.explanation.replace(/^[^!]+!\s*/, '')}`}
+                        </div>
+                    ` : ''}
+                `;
+                container.appendChild(card);
+            });
+
+            updateQuizScore();
+        }
+
+        function answerQuiz(questionId, choice) {
+            userAnswers[questionId] = choice;
+            renderQuiz();
+        }
+
+        function updateQuizScore() {
+            let correctCount = 0;
+            quizQuestions.forEach(q => {
+                if (userAnswers[q.id] === q.answer) correctCount++;
+            });
+            document.getElementById('quiz-score').textContent = `${correctCount} / ${quizQuestions.length}`;
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            renderQuiz();
+        }
+
+        // ==========================================
+        // MÓDULO 5: SIMULADOR KANBAN COM LIMITE WIP
+        // ==========================================
+        const columnsConfig = [
+            { id: 'backlog', title: 'Backlog', wipLimit: null, color: 'slate' },
+            { id: 'todo', title: 'A Fazer', wipLimit: 3, color: 'blue' },
+            { id: 'doing', title: 'Em Progresso', wipLimit: 2, color: 'indigo' },
+            { id: 'review', title: 'Revisão / QA', wipLimit: 2, color: 'amber' },
+            { id: 'done', title: 'Concluído', wipLimit: null, color: 'emerald' }
+        ];
+
+        const initialKanbanTasks = [
+            { id: 't1', code: 'RF01', type: 'RF', title: 'Busca de Produtos', desc: 'Filtro por nome, categoria e preço no catálogo.', column: 'done' },
+            { id: 't2', code: 'RF02', type: 'RF', title: 'Carrinho de Compras', desc: 'Adicionar, remover e alterar qtd de itens.', column: 'review' },
+            { id: 't3', code: 'RN01', type: 'RN', title: 'Regra de Frete Grátis', desc: 'Aplicar frete R$ 0 para pedidos >= R$ 250 (Sul/Sudeste).', column: 'doing' },
+            { id: 't4', code: 'RNF01', type: 'RNF', title: 'Performance da Busca < 1.5s', desc: 'Indexação no banco e cache Redis para 10k usuários.', column: 'doing' },
+            { id: 't5', code: 'RF04', type: 'RF', title: 'Transferência via Pix', desc: 'Leitura de QR Code e envio instantâneo.', column: 'todo' },
+            { id: 't6', code: 'RN02', type: 'RN', title: 'Limite Noturno Pix', desc: 'Travar transferências > R$ 1.000 entre 20h e 06h.', column: 'todo' },
+            { id: 't7', code: 'RNF02', type: 'RNF', title: 'Criptografia e LGPD', desc: 'Hash Argon2 para senhas e TLS 1.3.', column: 'backlog' },
+            { id: 't8', code: 'RF03', type: 'RF', title: 'Emissão de Nota Fiscal PDF', desc: 'Gerar e enviar NF-e por e-mail após pagamento.', column: 'backlog' }
+        ];
+
+        let kanbanTasks = JSON.parse(JSON.stringify(initialKanbanTasks));
+        let draggedTaskId = null;
+
+        function getTypeBadgeStyles(type) {
+            if (type === 'RF') return { bg: 'bg-blue-100', text: 'text-blue-700', border: 'border-l-blue-600' };
+            if (type === 'RNF') return { bg: 'bg-purple-100', text: 'text-purple-700', border: 'border-l-purple-600' };
+            return { bg: 'bg-amber-100', text: 'text-amber-800', border: 'border-l-amber-500' };
+        }
+
+        function renderKanban() {
+            const board = document.getElementById('kanban-board');
+            board.innerHTML = '';
+
+            let wipViolations = [];
+
+            columnsConfig.forEach((col, colIndex) => {
+                const colTasks = kanbanTasks.filter(t => t.column === col.id);
+                const count = colTasks.length;
+                const isOverWip = col.wipLimit !== null && count > col.wipLimit;
+
+                if (isOverWip) {
+                    wipViolations.push(`${col.title} (${count}/${col.wipLimit})`);
+                }
+
+                const colEl = document.createElement('div');
+                colEl.className = `rounded-2xl p-3.5 flex flex-col min-h-[380px] transition-colors border-2 ${
+                    isOverWip 
+                        ? 'bg-rose-50/90 border-rose-400 shadow-md' 
+                        : 'bg-slate-100/80 border-slate-200/80'
+                }`;
+                colEl.dataset.columnId = col.id;
+
+                // Eventos Drag & Drop na Coluna
+                colEl.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    colEl.classList.add('ring-2', 'ring-indigo-400');
+                });
+                colEl.addEventListener('dragleave', () => {
+                    colEl.classList.remove('ring-2', 'ring-indigo-400');
+                });
+                colEl.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    colEl.classList.remove('ring-2', 'ring-indigo-400');
+                    if (draggedTaskId) {
+                        moveTaskToColumn(draggedTaskId, col.id);
+                        draggedTaskId = null;
+                    }
+                });
+
+                // Cabeçalho da Coluna com Contador e WIP Limit
+                colEl.innerHTML = `
+                    <div class="flex items-center justify-between mb-3 px-1">
+                        <div class="flex items-center gap-2">
+                            <h4 class="font-bold text-slate-800 text-sm">${col.title}</h4>
+                            <span class="px-2 py-0.5 rounded-full text-xs font-bold ${
+                                isOverWip ? 'bg-rose-600 text-white animate-bounce' : 'bg-slate-200 text-slate-700'
+                            }">
+                                ${count}${col.wipLimit !== null ? ` / ${col.wipLimit}` : ''}
+                            </span>
+                        </div>
+                        ${col.wipLimit !== null ? `
+                            <span class="text-[11px] font-semibold ${isOverWip ? 'text-rose-600' : 'text-slate-400'}">
+                                WIP Máx: ${col.wipLimit}
+                            </span>
+                        ` : '<span class="text-[11px] text-slate-400">Sem limite</span>'}
+                    </div>
+                    <div class="space-y-2.5 flex-1" id="col-tasks-${col.id}"></div>
+                `;
+
+                const tasksContainer = colEl.querySelector(`#col-tasks-${col.id}`);
+
+                colTasks.forEach(task => {
+                    const styles = getTypeBadgeStyles(task.type);
+                    const cardEl = document.createElement('div');
+                    cardEl.draggable = true;
+                    cardEl.className = `bg-white p-3.5 rounded-xl border border-slate-200 border-l-4 ${styles.border} shadow-sm hover:shadow-md transition cursor-grab active:cursor-grabbing select-none`;
+
+                    cardEl.addEventListener('dragstart', () => {
+                        draggedTaskId = task.id;
+                        cardEl.classList.add('opacity-50');
+                    });
+                    cardEl.addEventListener('dragend', () => {
+                        cardEl.classList.remove('opacity-50');
+                    });
+
+                    const prevCol = colIndex > 0 ? columnsConfig[colIndex - 1].id : null;
+                    const nextCol = colIndex < columnsConfig.length - 1 ? columnsConfig[colIndex + 1].id : null;
+
+                    cardEl.innerHTML = `
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2 py-0.5 rounded text-[11px] font-bold ${styles.bg} ${styles.text}">
+                                ${task.code} • ${task.type}
+                            </span>
+                            <div class="flex items-center gap-1">
+                                ${prevCol ? `
+                                    <button onclick="moveTaskToColumn('${task.id}', '${prevCol}')" class="p-1 rounded hover:bg-slate-100 text-slate-400 hover:text-slate-700 transition" title="Mover para etapa anterior">
+                                        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                ` : ''}
+                                ${nextCol ? `
+                                    <button onclick="moveTaskToColumn('${task.id}', '${nextCol}')" class="p-1 rounded hover:bg-slate-100 text-slate-400 hover:text-indigo-600 transition" title="Avançar etapa">
+                                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </div>
+                        <h5 class="font-bold text-slate-900 text-xs sm:text-sm leading-snug mb-1">${task.title}</h5>
+                        <p class="text-xs text-slate-500 leading-relaxed">${task.desc}</p>
+                    `;
+
+                    tasksContainer.appendChild(cardEl);
+                });
+
+                board.appendChild(colEl);
+            });
+
+            // Atualizar Banner de Alerta WIP
+            const alertBanner = document.getElementById('wip-alert-banner');
+            const alertText = document.getElementById('wip-alert-text');
+            if (wipViolations.length > 0) {
+                alertBanner.classList.remove('hidden');
+                alertText.textContent = `Gargalo Detectado! Limite de WIP excedido em: ${wipViolations.join(', ')}.`;
+            } else {
+                alertBanner.classList.add('hidden');
+            }
+
+            // Atualizar Taxa de Conclusão
+            const doneCount = kanbanTasks.filter(t => t.column === 'done').length;
+            const rate = kanbanTasks.length > 0 ? Math.round((doneCount / kanbanTasks.length) * 100) : 0;
+            document.getElementById('kanban-completion-rate').textContent = `${rate}% (${doneCount}/${kanbanTasks.length})`;
+
+            // Re-renderizar ícones Lucide dos novos elementos
+            lucide.createIcons();
+        }
+
+        function moveTaskToColumn(taskId, targetColumnId) {
+            const task = kanbanTasks.find(t => t.id === taskId);
+            if (task) {
+                task.column = targetColumnId;
+                renderKanban();
+            }
+        }
+
+        function resetKanban() {
+            kanbanTasks = JSON.parse(JSON.stringify(initialKanbanTasks));
+            renderKanban();
+        }
+
+        // Modal de Novo Cartão
+        const modal = document.getElementById('new-task-modal');
+        function openNewTaskModal() {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeNewTaskModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('new-task-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const type = document.getElementById('task-type').value;
+            const title = document.getElementById('task-title').value.trim();
+            const desc = document.getElementById('task-desc').value.trim();
+
+            if (!title || !desc) return;
+
+            const typeCount = kanbanTasks.filter(t => t.type === type).length + 1;
+            const code = `${type}0${typeCount}`;
+
+            kanbanTasks.push({
+                id: 't' + Date.now(),
+                code,
+                type,
+                title,
+                desc,
+                column: 'backlog'
+            });
+
+            document.getElementById('new-task-form').reset();
+            closeNewTaskModal();
+            renderKanban();
+        });
+
+        // Inicialização
+        renderQuiz();
+        renderKanban();
+    </script>
+</body>
+</html>
