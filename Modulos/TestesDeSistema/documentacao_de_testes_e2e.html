@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QA Report | Documentação de Testes E2E</title>
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome para Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- html2pdf.js via CDN para download direto de PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e2e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos customizados e regras de impressão */
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Auto-ajuste suave para textareas */
+        textarea {
+            resize: vertical;
+            min-height: 76px;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Classes auxiliares para controle de exportação PDF (via html2pdf e window.print) */
+        .pdf-export-mode .no-print {
+            display: none !important;
+        }
+        .pdf-export-mode .print-only {
+            display: block !important;
+        }
+        .pdf-export-mode .print-shadow-none {
+            box-shadow: none !important;
+            border: 1px solid #e2e8f0 !important;
+        }
+        .pdf-export-mode input,
+        .pdf-export-mode textarea,
+        .pdf-export-mode select {
+            border-color: transparent !important;
+            background-color: transparent !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            resize: none !important;
+            appearance: none !important;
+            -webkit-appearance: none !important;
+        }
+        .pdf-export-mode .step-card {
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+        }
+
+        /* Regras nativas de Impressão (@media print) */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 12mm 12mm 14mm 12mm;
+            }
+
+            body {
+                background-color: #ffffff !important;
+                color: #0f172a !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                font-size: 12px;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .print-only {
+                display: block !important;
+            }
+
+            #report-container {
+                max-width: 100% !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                box-shadow: none !important;
+            }
+
+            .card-section {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                margin-bottom: 14px !important;
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+
+            .step-card {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+                margin-bottom: 12px !important;
+            }
+
+            input, textarea, select {
+                border: none !important;
+                background: transparent !important;
+                padding: 2px 0 !important;
+                box-shadow: none !important;
+                appearance: none !important;
+                -webkit-appearance: none !important;
+                color: #0f172a !important;
+            }
+
+            /* Garante que badges e fundos coloridos apareçam na impressão */
+            .badge-status, .step-status-pill {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .evidence-img {
+                max-height: 260px !important;
+                object-fit: contain !important;
+                border: 1px solid #e2e8f0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Barra Superior de Ferramentas (Oculta na impressão) -->
+    <header class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Logo / Identidade -->
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-indigo-600 text-white flex items-center justify-center shadow-sm">
+                    <i class="fa-solid fa-vial-circle-check text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">QA DocFlow <span class="text-xs font-mono font-normal px-1.5 py-0.5 bg-indigo-50 text-indigo-700 rounded border border-indigo-200 ml-1">E2E</span></h1>
+                    <p class="text-xs text-slate-500 hidden sm:block">Relatório Estruturado de Execução de Testes</p>
+                </div>
+            </div>
+
+            <!-- Ações Rápidas -->
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="fillExampleData()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors" title="Preencher formulário com caso de teste real">
+                    <i class="fa-solid fa-wand-magic-sparkles text-indigo-600"></i>
+                    <span>Preencher Exemplo</span>
+                </button>
+
+                <button type="button" onclick="openClearModal()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200/70 rounded-lg transition-colors" title="Limpar todos os campos">
+                    <i class="fa-solid fa-trash-can"></i>
+                    <span class="hidden md:inline">Limpar</span>
+                </button>
+
+                <div class="h-6 w-px bg-slate-200 mx-0.5 hidden sm:block"></div>
+
+                <!-- Botão Imprimir Nativo (Fallback rápido) -->
+                <button type="button" onclick="printNative()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 rounded-lg shadow-sm transition-colors" title="Abrir caixa de impressão do navegador">
+                    <i class="fa-solid fa-print text-slate-600"></i>
+                    <span class="hidden sm:inline">Imprimir</span>
+                </button>
+
+                <!-- Botão Principal: Exportar para PDF -->
+                <button type="button" id="btn-export-pdf" onclick="exportToPDF()" class="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 rounded-lg shadow-sm shadow-indigo-600/20 transition-all">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    <span>Exportar para PDF</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal / Área do Relatório -->
+    <main class="flex-1 py-6 sm:py-8 px-4 sm:px-6">
+        <div id="report-container" class="max-w-5xl mx-auto space-y-6">
+            
+            <!-- Cabeçalho Visual do Relatório (Aparece no topo do PDF e na tela) -->
+            <div class="card-section bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <!-- Faixa superior de identificação -->
+                <div class="bg-slate-900 text-white px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2 text-indigo-300 text-xs font-mono uppercase tracking-wider mb-1">
+                            <i class="fa-solid fa-clipboard-check"></i>
+                            <span>Relatório de Execução de Teste End-to-End (E2E)</span>
+                        </div>
+                        <input type="text" id="project-name" placeholder="Nome do Projeto / Sistema (ex: Portal E-Commerce v2.4)" 
+                            class="w-full bg-transparent text-lg sm:text-xl font-bold text-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-indigo-400 rounded px-1 -ml-1">
+                    </div>
+
+                    <!-- Status Geral do Teste (Interativo) -->
+                    <div class="flex flex-col sm:items-end shrink-0">
+                        <label for="overall-status" class="text-[11px] uppercase tracking-wider text-slate-400 mb-1 no-print">Status Geral</label>
+                        <div class="relative inline-flex items-center">
+                            <select id="overall-status" onchange="updateOverallStatusStyle()" 
+                                class="badge-status cursor-pointer font-semibold text-xs sm:text-sm px-3.5 py-1.5 rounded-full border transition-all focus:outline-none">
+                                <option value="passed">✓ Aprovado / Passed</option>
+                                <option value="failed">✕ Reprovado / Failed</option>
+                                <option value="blocked">⚠ Bloqueado / Blocked</option>
+                                <option value="running" selected>⟳ Em Execução</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid de Metadados do Cenário -->
+                <div class="p-6 space-y-5">
+                    <!-- Linha 1: ID + Título do Cenário -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                        <div class="md:col-span-3">
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">ID do Caso de Teste</label>
+                            <div class="relative">
+                                <input type="text" id="test-id" placeholder="ex: E2E-001" 
+                                    class="w-full font-mono text-sm font-semibold text-indigo-700 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all">
+                            </div>
+                        </div>
+                        <div class="md:col-span-9">
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Título do Cenário de Teste</label>
+                            <input type="text" id="scenario-title" placeholder="ex: Fluxo completo de checkout com cartão de crédito válido e cupom de desconto" 
+                                class="w-full text-sm font-medium text-slate-900 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all">
+                        </div>
+                    </div>
+
+                    <!-- Linha 2: Ambiente, Navegador/Dispositivo, Responsável, Data/Hora -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2 border-t border-slate-100">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+                                <i class="fa-solid fa-server text-slate-400 mr-1"></i> Ambiente
+                            </label>
+                            <select id="test-env" class="w-full text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all">
+                                <option value="Homologação / Staging">Homologação / Staging</option>
+                                <option value="QA / Testes">QA / Testes</option>
+                                <option value="Produção">Produção</option>
+                                <option value="Desenvolvimento">Desenvolvimento</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+                                <i class="fa-solid fa-laptop-code text-slate-400 mr-1"></i> Navegador / Dispositivo
+                            </label>
+                            <input type="text" id="test-browser" placeholder="ex: Chrome 131 / Desktop" 
+                                class="w-full text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+                                <i class="fa-solid fa-user-check text-slate-400 mr-1"></i> Responsável (QA)
+                            </label>
+                            <input type="text" id="qa-owner" placeholder="Nome do QA Engineer" 
+                                class="w-full text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+                                <i class="fa-regular fa-calendar-check text-slate-400 mr-1"></i> Data / Hora Execução
+                            </label>
+                            <input type="datetime-local" id="exec-datetime" 
+                                class="w-full text-sm font-mono text-slate-800 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seção 2: Pré-condições e Dados de Teste -->
+            <div class="card-section bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+                <div class="flex items-center gap-2 mb-3">
+                    <span class="w-6 h-6 rounded-md bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs font-bold">
+                        <i class="fa-solid fa-database"></i>
+                    </span>
+                    <h2 class="text-sm font-bold uppercase tracking-wider text-slate-800">Pré-condições e Massa de Dados</h2>
+                </div>
+                <textarea id="preconditions" rows="3" 
+                    placeholder="Descreva o estado inicial necessário, URL de acesso, credenciais/perfis de usuário de teste, feature flags habilitadas ou massa de dados..."
+                    class="w-full text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg p-3 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all leading-relaxed"></textarea>
+            </div>
+
+            <!-- Seção 3: Passos de Execução Dinâmicos -->
+            <div class="space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 px-1">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs font-bold shadow-sm">
+                            <i class="fa-solid fa-list-ol"></i>
+                        </span>
+                        <div>
+                            <h2 class="text-base font-bold text-slate-900">Passos de Execução (Test Steps)</h2>
+                            <p class="text-xs text-slate-500 no-print">Documente cada ação, valide os resultados e anexe evidências visuais.</p>
+                        </div>
+                    </div>
+
+                    <!-- Resumo Contador dos Passos -->
+                    <div id="steps-summary" class="flex items-center gap-2 text-xs font-medium bg-white px-3 py-1.5 rounded-lg border border-slate-200 shadow-sm">
+                        <span class="text-slate-600">Total: <strong id="count-total" class="text-slate-900">0</strong></span>
+                        <span class="text-slate-300">|</span>
+                        <span class="text-emerald-600">Passou: <strong id="count-passed">0</strong></span>
+                        <span class="text-slate-300">|</span>
+                        <span class="text-rose-600">Falhou: <strong id="count-failed">0</strong></span>
+                    </div>
+                </div>
+
+                <!-- Container da Lista de Passos -->
+                <div id="steps-list" class="space-y-4">
+                    <!-- Os passos serão renderizados dinamicamente via JS -->
+                </div>
+
+                <!-- Botão Adicionar Novo Passo -->
+                <div class="no-print pt-1">
+                    <button type="button" onclick="addStep()" 
+                        class="w-full py-3.5 px-4 border-2 border-dashed border-slate-300 hover:border-indigo-400 bg-white hover:bg-indigo-50/40 text-slate-600 hover:text-indigo-700 rounded-xl font-medium text-sm flex items-center justify-center gap-2 transition-all group">
+                        <span class="w-6 h-6 rounded-full bg-slate-100 group-hover:bg-indigo-100 text-slate-600 group-hover:text-indigo-600 flex items-center justify-center transition-colors">
+                            <i class="fa-solid fa-plus text-xs"></i>
+                        </span>
+                        <span>Adicionar Novo Passo de Execução</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Seção 4: Observações Finais / Bugs Relacionados -->
+            <div class="card-section bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+                <div class="flex items-center gap-2 mb-3">
+                    <span class="w-6 h-6 rounded-md bg-amber-50 text-amber-600 flex items-center justify-center text-xs font-bold">
+                        <i class="fa-solid fa-bug"></i>
+                    </span>
+                    <h2 class="text-sm font-bold uppercase tracking-wider text-slate-800">Observações Finais, Logs & Bugs Relacionados</h2>
+                </div>
+                <textarea id="final-notes" rows="3" 
+                    placeholder="Insira links de tickets/issues no Jira, trechos de logs de erro do console/API, recomendações ou observações gerais sobre a execução..."
+                    class="w-full text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg p-3 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all leading-relaxed"></textarea>
+            </div>
+
+            <!-- Rodapé do Relatório (Visível no PDF / Impressão) -->
+            <div class="hidden print-only pt-4 border-t border-slate-200 text-xs text-slate-400 flex justify-between items-center">
+                <span>Documento gerado via QA DocFlow E2E</span>
+                <span id="print-timestamp"></span>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Modal de Confirmação para Limpar Formulário (Substitui confirm() nativo) -->
+    <div id="clear-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 transform transition-all">
+            <div class="flex items-center gap-3 text-rose-600 mb-3">
+                <div class="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900">Limpar todo o formulário?</h3>
+            </div>
+            <p class="text-sm text-slate-600 mb-6 leading-relaxed">
+                Tem certeza que deseja apagar todos os dados preenchidos, passos de execução e evidências anexadas? Esta ação não pode ser desfeita.
+            </p>
+            <div class="flex items-center justify-end gap-3">
+                <button type="button" onclick="closeClearModal()" class="px-4 py-2 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors">
+                    Cancelar
+                </button>
+                <button type="button" onclick="confirmClearForm()" class="px-4 py-2 text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-lg shadow-sm transition-colors">
+                    Sim, limpar tudo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificação Toast Flutuante -->
+    <div id="toast" class="no-print fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 text-sm font-medium border border-slate-700">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span id="toast-message">Ação concluída!</span>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // ESTADO DA APLICAÇÃO
+        // =========================================================================
+        let testSteps = [];
+
+        // Inicialização ao carregar a página
+        document.addEventListener('DOMContentLoaded', () => {
+            setDefaultDateTime();
+            updateOverallStatusStyle();
+            
+            // Inicia com 2 passos em branco prontos para uso
+            addStep();
+            addStep();
+        });
+
+        // Define a data e hora atual no input datetime-local
+        function setDefaultDateTime() {
+            const now = new Date();
+            now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+            document.getElementById('exec-datetime').value = now.toISOString().slice(0, 16);
+        }
+
+        // =========================================================================
+        // ESTILIZAÇÃO DINÂMICA DE STATUS
+        // =========================================================================
+        function updateOverallStatusStyle() {
+            const select = document.getElementById('overall-status');
+            const val = select.value;
+
+            // Remove classes anteriores
+            select.className = 'badge-status cursor-pointer font-semibold text-xs sm:text-sm px-3.5 py-1.5 rounded-full border transition-all focus:outline-none';
+
+            if (val === 'passed') {
+                select.classList.add('bg-emerald-500/20', 'text-emerald-300', 'border-emerald-400/40');
+            } else if (val === 'failed') {
+                select.classList.add('bg-rose-500/20', 'text-rose-300', 'border-rose-400/40');
+            } else if (val === 'blocked') {
+                select.classList.add('bg-amber-500/20', 'text-amber-300', 'border-amber-400/40');
+            } else {
+                select.classList.add('bg-indigo-500/20', 'text-indigo-200', 'border-indigo-400/40');
+            }
+        }
+
+        function getStepStatusClasses(status) {
+            switch (status) {
+                case 'passed':
+                    return {
+                        badge: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+                        border: 'border-l-4 border-l-emerald-500'
+                    };
+                case 'failed':
+                    return {
+                        badge: 'bg-rose-100 text-rose-800 border-rose-300',
+                        border: 'border-l-4 border-l-rose-500'
+                    };
+                case 'na':
+                    return {
+                        badge: 'bg-slate-100 text-slate-700 border-slate-300',
+                        border: 'border-l-4 border-l-slate-400'
+                    };
+                default: // pending
+                    return {
+                        badge: 'bg-amber-100 text-amber-800 border-amber-300',
+                        border: 'border-l-4 border-l-amber-400'
+                    };
+            }
+        }
+
+        // =========================================================================
+        // GERENCIAMENTO DINÂMICO DOS PASSOS (CRUD + REORDENAÇÃO + EVIDÊNCIAS)
+        // =========================================================================
+        function addStep(prefill = null) {
+            const newStep = {
+                id: 'step-' + Date.now() + '-' + Math.random().toString(36).substr(2, 5),
+                action: prefill?.action || '',
+                expected: prefill?.expected || '',
+                actual: prefill?.actual || '',
+                status: prefill?.status || 'pending',
+                evidence: prefill?.evidence || null, // Base64 DataURL
+                evidenceName: prefill?.evidenceName || ''
+            };
+
+            testSteps.push(newStep);
+            renderSteps();
+        }
+
+        function removeStep(index) {
+            if (testSteps.length <= 1) {
+                showToast('O teste deve conter pelo menos 1 passo.', 'warning');
+                return;
+            }
+            testSteps.splice(index, 1);
+            renderSteps();
+            showToast('Passo removido.', 'info');
+        }
+
+        function moveStep(index, direction) {
+            const targetIndex = index + direction;
+            if (targetIndex < 0 || targetIndex >= testSteps.length) return;
+
+            const temp = testSteps[index];
+            testSteps[index] = testSteps[targetIndex];
+            testSteps[targetIndex] = temp;
+
+            renderSteps();
+        }
+
+        function updateStepField(index, field, value) {
+            testSteps[index][field] = value;
+            if (field === 'status') {
+                renderSteps(); // Re-renderiza para atualizar as cores e contadores
+            }
+        }
+
+        // Upload e leitura de imagem de evidência
+        function handleImageUpload(index, input) {
+            const file = input.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+                showToast('Por favor, selecione apenas arquivos de imagem (PNG, JPG, WEBP).', 'error');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                testSteps[index].evidence = e.target.result;
+                testSteps[index].evidenceName = file.name;
+                renderSteps();
+                showToast('Evidência anexada com sucesso!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeEvidence(index) {
+            testSteps[index].evidence = null;
+            testSteps[index].evidenceName = '';
+            renderSteps();
+            showToast('Evidência removida.', 'info');
+        }
+
+        // Renderização completa da lista de passos
+        function renderSteps() {
+            const container = document.getElementById('steps-list');
+            container.innerHTML = '';
+
+            let passedCount = 0;
+            let failedCount = 0;
+
+            testSteps.forEach((step, index) => {
+                if (step.status === 'passed') passedCount++;
+                if (step.status === 'failed') failedCount++;
+
+                const styleInfo = getStepStatusClasses(step.status);
+                const stepNumber = index + 1;
+
+                const card = document.createElement('div');
+                card.className = `step-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden transition-all ${styleInfo.border}`;
+
+                card.innerHTML = `
+                    <!-- Cabeçalho do Passo -->
+                    <div class="bg-slate-50/80 px-5 py-3 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-slate-800 text-white font-mono text-xs font-bold">
+                                #${String(stepNumber).padStart(2, '0')}
+                            </span>
+                            <span class="text-sm font-bold text-slate-800">Passo ${stepNumber}</span>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <!-- Seletor de Status do Passo -->
+                            <select onchange="updateStepField(${index}, 'status', this.value)" 
+                                class="step-status-pill text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer focus:outline-none ${styleInfo.badge}">
+                                <option value="passed" ${step.status === 'passed' ? 'selected' : ''}>✓ Passou</option>
+                                <option value="failed" ${step.status === 'failed' ? 'selected' : ''}>✕ Falhou</option>
+                                <option value="pending" ${step.status === 'pending' ? 'selected' : ''}>◷ Pendente</option>
+                                <option value="na" ${step.status === 'na' ? 'selected' : ''}>— N/A</option>
+                            </select>
+
+                            <!-- Botões de Reordenação e Exclusão (Ocultos na impressão) -->
+                            <div class="no-print flex items-center bg-white border border-slate-200 rounded-lg p-0.5 ml-1">
+                                <button type="button" onclick="moveStep(${index}, -1)" ${index === 0 ? 'disabled' : ''} 
+                                    class="p-1.5 text-slate-500 hover:text-indigo-600 disabled:opacity-30 disabled:pointer-events-none rounded transition-colors" title="Mover para cima">
+                                    <i class="fa-solid fa-arrow-up text-xs"></i>
+                                </button>
+                                <button type="button" onclick="moveStep(${index}, 1)" ${index === testSteps.length - 1 ? 'disabled' : ''} 
+                                    class="p-1.5 text-slate-500 hover:text-indigo-600 disabled:opacity-30 disabled:pointer-events-none rounded transition-colors" title="Mover para baixo">
+                                    <i class="fa-solid fa-arrow-down text-xs"></i>
+                                </button>
+                                <div class="w-px h-4 bg-slate-200 mx-0.5"></div>
+                                <button type="button" onclick="removeStep(${index})" 
+                                    class="p-1.5 text-slate-400 hover:text-rose-600 rounded transition-colors" title="Remover este passo">
+                                    <i class="fa-solid fa-trash-can text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Corpo do Passo (3 Colunas responsivas) -->
+                    <div class="p-5 grid grid-cols-1 lg:grid-cols-3 gap-4">
+                        <!-- Ação Executada -->
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+                                1. Ação Executada
+                            </label>
+                            <textarea oninput="updateStepField(${index}, 'action', this.value)"
+                                placeholder="Descreva a ação realizada pelo usuário..."
+                                class="w-full text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg p-2.5 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all">${escapeHTML(step.action)}</textarea>
+                        </div>
+
+                        <!-- Resultado Esperado -->
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+                                2. Resultado Esperado
+                            </label>
+                            <textarea oninput="updateStepField(${index}, 'expected', this.value)"
+                                placeholder="O que o sistema deveria fazer..."
+                                class="w-full text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg p-2.5 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all">${escapeHTML(step.expected)}</textarea>
+                        </div>
+
+                        <!-- Resultado Obtido -->
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+                                3. Resultado Obtido
+                            </label>
+                            <textarea oninput="updateStepField(${index}, 'actual', this.value)"
+                                placeholder="O que realmente aconteceu na execução..."
+                                class="w-full text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg p-2.5 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all">${escapeHTML(step.actual)}</textarea>
+                        </div>
+                    </div>
+
+                    <!-- Área de Evidência / Print de Tela -->
+                    <div class="px-5 pb-5">
+                        ${step.evidence ? `
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs font-semibold text-slate-600 flex items-center gap-1.5">
+                                        <i class="fa-regular fa-image text-indigo-600"></i>
+                                        Evidência Anexada: <span class="font-mono font-normal text-slate-500">${escapeHTML(step.evidenceName)}</span>
+                                    </span>
+                                    <button type="button" onclick="removeEvidence(${index})" 
+                                        class="no-print text-xs font-medium text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 px-2.5 py-1 rounded-md transition-colors flex items-center gap-1">
+                                        <i class="fa-solid fa-xmark"></i> Remover Imagem
+                                    </button>
+                                </div>
+                                <div class="flex justify-center bg-white rounded-lg border border-slate-200/80 p-2">
+                                    <img src="${step.evidence}" alt="Evidência Passo ${stepNumber}" class="evidence-img max-h-80 w-auto rounded object-contain">
+                                </div>
+                            </div>
+                        ` : `
+                            <div class="no-print">
+                                <label class="flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-slate-50 hover:bg-slate-100 border border-dashed border-slate-300 rounded-lg cursor-pointer text-xs font-medium text-slate-600 hover:text-indigo-600 transition-colors">
+                                    <i class="fa-solid fa-camera text-slate-400"></i>
+                                    <span>Anexar Evidência / Print de Tela (PNG, JPG)</span>
+                                    <input type="file" accept="image/*" onchange="handleImageUpload(${index}, this)" class="hidden">
+                                </label>
+                            </div>
+                        `}
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+
+            // Atualiza contadores no topo da seção
+            document.getElementById('count-total').textContent = testSteps.length;
+            document.getElementById('count-passed').textContent = passedCount;
+            document.getElementById('count-failed').textContent = failedCount;
+        }
+
+        // =========================================================================
+        // PREENCHER EXEMPLO REALISTA (PARA TESTE RÁPIDO)
+        // =========================================================================
+        function fillExampleData() {
+            document.getElementById('project-name').value = 'FinPay Web Banking — Módulo PIX v3.2';
+            document.getElementById('test-id').value = 'E2E-PIX-014';
+            document.getElementById('scenario-title').value = 'Transferência PIX via Chave Aleatória com validação de saldo e comprovante';
+            document.getElementById('test-env').value = 'Homologação / Staging';
+            document.getElementById('test-browser').value = 'Google Chrome 131 / Windows 11 (1920x1080)';
+            document.getElementById('qa-owner').value = 'Mariana Costa (Senior QA)';
+            setDefaultDateTime();
+
+            const overallSelect = document.getElementById('overall-status');
+            overallSelect.value = 'failed';
+            updateOverallStatusStyle();
+
+            document.getElementById('preconditions').value = 
+                '1. Usuário autenticado com conta corrente ativa (CPF: 123.456.789-00 / Senha padrão QA).\n' +
+                '2. Saldo disponível em conta igual a R$ 1.500,00.\n' +
+                '3. Chave PIX destino válida: 9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d.\n' +
+                '4. Ambiente: https://staging.finpay.exemplo.com.br';
+
+            // Gera um SVG simulando um print de tela para ilustrar a evidência anexada
+            const mockScreenshotSVG = createMockEvidenceSVG();
+
+            testSteps = [
+                {
+                    id: 'ex-1',
+                    action: 'Acessar o menu lateral "Área PIX" > "Transferir" e inserir a chave aleatória de destino.',
+                    expected: 'Sistema deve identificar o recebedor ("Lucas Mendes - Banco Exemplo S.A.") e habilitar o campo de valor.',
+                    actual: 'Dados do recebedor carregados corretamente em 320ms e campo de valor habilitado.',
+                    status: 'passed',
+                    evidence: null,
+                    evidenceName: ''
+                },
+                {
+                    id: 'ex-2',
+                    action: 'Informar o valor de R$ 250,00, adicionar descrição "Pagamento consultoria" e clicar em "Continuar".',
+                    expected: 'Exibir tela de revisão com resumo da transação, taxa R$ 0,00 e botão "Confirmar PIX".',
+                    actual: 'Tela de revisão exibida corretamente com todos os dados conferindo.',
+                    status: 'passed',
+                    evidence: null,
+                    evidenceName: ''
+                },
+                {
+                    id: 'ex-3',
+                    action: 'Inserir a senha transacional de 4 dígitos e clicar em "Confirmar Transferência".',
+                    expected: 'Transação aprovada, saldo atualizado para R$ 1.250,00 e exibição do modal com comprovante PDF.',
+                    actual: 'API POST /v1/pix/transfer retornou HTTP 504 Gateway Timeout. O modal de comprovante não abriu, embora o saldo tenha sido debitado após refresh.',
+                    status: 'failed',
+                    evidence: mockScreenshotSVG,
+                    evidenceName: 'erro_504_comprovante_pix.png'
+                }
+            ];
+
+            document.getElementById('final-notes').value = 
+                '• Bug registrado no Jira: [FIN-4892] Timeout na geração síncrona do comprovante PIX em Staging.\n' +
+                '• Trace-ID da requisição com falha: req-88f9a2c1-009b-4e11.\n' +
+                '• Recomendação: Bloquear deploy da release v3.2 até correção do fallback assíncrono do comprovante.';
+
+            renderSteps();
+            showToast('Cenário de exemplo preenchido com sucesso!');
+        }
+
+        // Cria uma imagem SVG ilustrando um print de erro para o exemplo
+        function createMockEvidenceSVG() {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+                <rect width="800" height="320" fill="#f1f5f9"/>
+                <rect x="20" y="20" width="760" height="280" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+                <rect x="20" y="20" width="760" height="36" rx="8" fill="#1e293b"/>
+                <circle cx="42" cy="38" r="6" fill="#ef4444"/>
+                <circle cx="62" cy="38" r="6" fill="#f59e0b"/>
+                <circle cx="82" cy="38" r="6" fill="#10b981"/>
+                <text x="105" y="43" font-family="monospace" font-size="13" fill="#94a3b8">https://staging.finpay.exemplo.com.br/pix/confirmacao</text>
+                <rect x="180" y="95" width="440" height="150" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+                <text x="400" y="140" font-family="sans-serif" font-size="18" font-weight="bold" fill="#b91c1c" text-anchor="middle">Erro 504 - Tempo Limite Excedido</text>
+                <text x="400" y="170" font-family="sans-serif" font-size="13" fill="#7f1d1d" text-anchor="middle">Não foi possível gerar o comprovante da transferência no momento.</text>
+                <text x="400" y="205" font-family="monospace" font-size="12" fill="#991b1b" text-anchor="middle">Trace-ID: req-88f9a2c1-009b-4e11 | POST /v1/pix/transfer</text>
+            </svg>`;
+            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+
+        // =========================================================================
+        // LIMPAR FORMULÁRIO (COM MODAL DE CONFIRMAÇÃO)
+        // =========================================================================
+        function openClearModal() {
+            const modal = document.getElementById('clear-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeClearModal() {
+            const modal = document.getElementById('clear-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmClearForm() {
+            document.getElementById('project-name').value = '';
+            document.getElementById('test-id').value = '';
+            document.getElementById('scenario-title').value = '';
+            document.getElementById('test-env').selectedIndex = 0;
+            document.getElementById('test-browser').value = '';
+            document.getElementById('qa-owner').value = '';
+            setDefaultDateTime();
+
+            const overallSelect = document.getElementById('overall-status');
+            overallSelect.value = 'running';
+            updateOverallStatusStyle();
+
+            document.getElementById('preconditions').value = '';
+            document.getElementById('final-notes').value = '';
+
+            testSteps = [];
+            addStep();
+            addStep();
+
+            closeClearModal();
+            showToast('Formulário limpo com sucesso.', 'info');
+        }
+
+        // =========================================================================
+        // EXPORTAÇÃO PARA PDF E IMPRESSÃO NATIVA
+        // =========================================================================
+        function printNative() {
+            updatePrintTimestamp();
+            window.print();
+        }
+
+        function updatePrintTimestamp() {
+            const now = new Date();
+            document.getElementById('print-timestamp').textContent = 
+                'Exportado em: ' + now.toLocaleDateString('pt-BR') + ' às ' + now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        async function exportToPDF() {
+            const btn = document.getElementById('btn-export-pdf');
+            const originalHTML = btn.innerHTML;
+            const element = document.getElementById('report-container');
+
+            // Atualiza timestamp do rodapé
+            updatePrintTimestamp();
+
+            // Define nome inteligente para o arquivo PDF
+            const testId = document.getElementById('test-id').value.trim() || 'E2E-Report';
+            const cleanId = testId.replace(/[^a-zA-Z0-9-_]/g, '_');
+            const fileName = `Relatorio_QA_${cleanId}.pdf`;
+
+            try {
+                // Feedback visual no botão
+                btn.disabled = true;
+                btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Gerando PDF...</span>`;
+
+                // Ativa classe que limpa controles de edição para captura limpa
+                document.body.classList.add('pdf-export-mode');
+
+                // Converte textareas temporariamente em divs de texto para evitar corte de scroll interno no html2pdf
+                const textareas = element.querySelectorAll('textarea');
+                const replacedNodes = [];
+
+                textareas.forEach(ta => {
+                    const div = document.createElement('div');
+                    div.className = 'text-sm text-slate-800 whitespace-pre-wrap leading-relaxed py-1 min-h-[24px]';
+                    div.textContent = ta.value || '—';
+                    ta.parentNode.insertBefore(div, ta);
+                    ta.style.display = 'none';
+                    replacedNodes.push({ ta, div });
+                });
+
+                const opt = {
+                    margin:       [10, 10, 12, 10],
+                    filename:     fileName,
+                    image:        { type: 'jpeg', quality: 0.96 },
+                    html2canvas:  { scale: 2, useCORS: true, logging: false },
+                    jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                    pagebreak:    { mode: ['avoid-all', 'css', 'legacy'] }
+                };
+
+                await html2pdf().set(opt).from(element).save();
+
+                // Restaura textareas originais
+                replacedNodes.forEach(({ ta, div }) => {
+                    div.remove();
+                    ta.style.display = '';
+                });
+
+                showToast(`PDF "${fileName}" baixado com sucesso!`);
+            } catch (error) {
+                console.error('Erro ao gerar PDF direto, acionando impressão nativa:', error);
+                showToast('Abrindo janela de impressão para salvar PDF...', 'info');
+                window.print();
+            } finally {
+                document.body.classList.remove('pdf-export-mode');
+                btn.disabled = false;
+                btn.innerHTML = originalHTML;
+            }
+        }
+
+        // =========================================================================
+        // UTILITÁRIOS (ESCAPE HTML E TOAST)
+        // =========================================================================
+        function escapeHTML(str) {
+            if (!str) return '';
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        let toastTimeout;
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastMsg.textContent = message;
+
+            if (type === 'error') {
+                toastIcon.className = 'fa-solid fa-circle-xmark text-rose-400';
+            } else if (type === 'warning') {
+                toastIcon.className = 'fa-solid fa-triangle-exclamation text-amber-400';
+            } else if (type === 'info') {
+                toastIcon.className = 'fa-solid fa-circle-info text-indigo-400';
+            } else {
+                toastIcon.className = 'fa-solid fa-circle-check text-emerald-400';
+            }
+
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 3200);
+        }
+    </script>
+</body>
+</html>
