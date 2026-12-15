@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Produto Mínimo Viável (MVP) — Apresentação</title>
+<style>
+:root{--bg:#080e1b;--surface:#121e32;--surface2:#182942;--text:#f4f7fb;--muted:#b7c5d9;--green:#65e6bd;--blue:#8fb4ff;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif;line-height:1.7}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 12% 15%,rgba(101,230,189,.14),transparent 27%),radial-gradient(circle at 90% 55%,rgba(143,180,255,.12),transparent 30%),linear-gradient(140deg,#080e1b,#101c31 55%,#080e1b)}
+.wrap{width:min(1120px,91%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(8,14,27,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-weight:950;letter-spacing:.1em;color:var(--green);font-size:1.05rem}
+nav{display:flex;gap:18px;align-items:center;overflow-x:auto;white-space:nowrap}
+nav a{font-size:.82rem;color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--green)}
+.hero{min-height:610px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:45px;padding:80px 0}
+.eyebrow,.kicker{font-size:.75rem;font-weight:850;letter-spacing:.19em;text-transform:uppercase;color:var(--green)}
+h1{font-size:clamp(3.5rem,8vw,6.5rem);line-height:.94;letter-spacing:-.07em;margin:22px 0}
+h1 span{color:var(--green)}
+.lead{font-size:1.15rem;color:var(--muted);max-width:650px}
+.hero-card{padding:34px;border-radius:26px;border:1px solid rgba(101,230,189,.3);background:linear-gradient(145deg,rgba(101,230,189,.13),rgba(143,180,255,.1))}
+.hero-card strong{font-size:5rem;line-height:1;color:var(--green);letter-spacing:-.08em}
+.hero-card h2{font-size:1.4rem;margin:20px 0 8px}.hero-card p{color:var(--muted);margin:0}
+.scroll{display:inline-block;color:var(--green);margin-top:28px;text-decoration:none;font-weight:700}
+section.topic{padding:78px 0;border-top:1px solid var(--line);scroll-margin-top:75px}
+.head{max-width:780px;margin-bottom:32px}
+h2.title{font-size:clamp(2rem,4.5vw,3.4rem);letter-spacing:-.055em;line-height:1.08;margin:12px 0 14px}
+.head p{color:var(--muted);font-size:1.04rem;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card,.panel{background:linear-gradient(145deg,rgba(23,39,62,.96),rgba(15,26,44,.96));border:1px solid var(--line);border-radius:19px;padding:25px}
+.card .num{color:var(--green);font-size:.75rem;font-weight:900;letter-spacing:.13em}
+.card h3,.panel h3{font-size:1.15rem;margin:10px 0 8px}
+.card p,.panel p{color:var(--muted);margin:0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+ul.points{list-style:none;padding:0;margin:14px 0 0}
+ul.points li{padding:9px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+ul.points li:before{content:"✓";color:var(--green);font-weight:900;margin-right:10px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:21px}
+.circle{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:var(--green);color:#071710;font-weight:950}
+.step h3{font-size:1rem;margin:15px 0 6px}.step p{font-size:.9rem;color:var(--muted);margin:0}
+.highlight{padding:30px;border-radius:22px;background:linear-gradient(120deg,rgba(101,230,189,.13),rgba(143,180,255,.1));border:1px solid rgba(101,230,189,.23)}
+.highlight p{color:var(--muted);margin:0}
+.example-title{display:flex;gap:15px;align-items:center;margin-bottom:20px}
+.appicon{width:54px;height:54px;display:grid;place-items:center;border-radius:15px;background:var(--blue);color:#071426;font-weight:950}
+.example-title h3{margin:0;font-size:1.35rem}.example-title p{margin:2px 0 0;color:var(--muted)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.feature{padding:17px;border-radius:14px;background:rgba(5,12,24,.4);border:1px solid var(--line)}
+.feature b{display:block;margin-bottom:4px}.feature span{font-size:.88rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin-top:15px;border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:15px;border-bottom:1px solid var(--line)}
+th{color:var(--green);background:rgba(101,230,189,.09)}td{color:var(--muted);background:rgba(18,30,50,.8)}
+.quote{padding:30px;border-radius:20px;background:var(--surface2);border-left:4px solid var(--green);font-size:1.12rem}
+.quote strong{color:var(--green)}
+footer{border-top:1px solid var(--line);padding:40px 0 55px;text-align:center;color:#8392aa}
+footer b{display:block;color:var(--green);letter-spacing:.1em}
+@media(max-width:850px){.hero{grid-template-columns:1fr;min-height:auto}.grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.nav{align-items:flex-start;flex-direction:column;padding:12px 0}nav{width:100%;padding-bottom:5px}}
+@media(max-width:580px){.grid,.split,.steps,.features{grid-template-columns:1fr}.hero{padding:60px 0}.hero-card{padding:25px}section.topic{padding:60px 0}th,td{padding:10px;font-size:.82rem}}
+</style></head>
+<body>
+<header><div class="wrap nav"><a class="logo" href="#inicio">MVP.</a><nav>
+<a href="../../index.html" title="Voltar ao início" style="color:var(--green);font-weight:700">← Início</a><a href="#conceito">Conceito</a><a href="#problema">Problema</a><a href="#objetivo">Objetivo</a><a href="#publico">Público</a><a href="#recursos">Recursos</a><a href="#etapas">Etapas</a><a href="#exemplo">Exemplo</a><a href="#testes">Testes</a><a href="#metricas">Métricas</a><a href="#erros">Erros</a><a href="#evolucao">Evolução</a><a href="#comparacao">Comparação</a><a href="#conclusao">Conclusão</a>
+</nav></div></header>
+<main>
+<div class="wrap" id="inicio"><section class="hero">
+<div><div class="eyebrow">Inovação • Empreendedorismo • Tecnologia</div><h1>Produto<br>Mínimo<br><span>Viável.</span></h1><p class="lead">Uma maneira prática de transformar uma ideia em uma primeira solução, testar sua utilidade com pessoas reais e aprender antes de investir em um produto completo.</p><a class="scroll" href="#conceito">↓ Continue descendo para acompanhar a apresentação</a></div>
+<aside class="hero-card"><strong>MVP</strong><h2>Começar pequeno. Aprender rápido.</h2><p>Uma versão inicial com os recursos essenciais para testar uma ideia e descobrir se ela realmente resolve uma necessidade.</p></aside>
+</section></div>
+
+<section class="topic" id="conceito"><div class="wrap"><div class="head"><div class="kicker">01 / Conceito</div><h2 class="title">O que é um Produto Mínimo Viável?</h2><p>MVP é a sigla de <em>Minimum Viable Product</em>, que em português significa Produto Mínimo Viável. É a primeira versão de um produto, construída com o mínimo de funcionalidades necessárias para entregar valor e permitir testes com usuários.</p></div><div class="grid">
+<article class="card"><div class="num">MÍNIMO</div><h3>Somente o essencial</h3><p>O projeto começa com as funções indispensáveis, sem incluir todos os recursos imaginados para o futuro.</p></article>
+<article class="card"><div class="num">VIÁVEL</div><h3>Precisa ter utilidade</h3><p>Mesmo simples, a solução deve funcionar e ajudar o usuário a realizar uma tarefa ou resolver um problema.</p></article>
+<article class="card"><div class="num">PRODUTO</div><h3>Algo que pode ser testado</h3><p>É uma versão real ou demonstrável, que permite observar como as pessoas reagem à proposta.</p></article>
+</div></div></section>
+
+<section class="topic" id="problema"><div class="wrap"><div class="head"><div class="kicker">02 / Ponto de partida</div><h2 class="title">Todo MVP começa com um problema</h2><p>Antes de pensar nas telas ou funcionalidades, é importante entender qual dificuldade existe. Um produto só faz sentido quando existe uma necessidade que merece ser resolvida.</p></div><div class="split">
+<div class="panel"><h3>Exemplo de problema</h3><p>Estudantes têm dificuldade para organizar tarefas e lembrar os prazos de entrega de trabalhos escolares.</p></div>
+<div class="panel"><h3>Possível solução</h3><p>Uma ferramenta simples que permita cadastrar tarefas, visualizar datas de entrega e acompanhar o que ainda precisa ser feito.</p></div>
+</div></div></section>
+
+<section class="topic" id="objetivo"><div class="wrap"><div class="head"><div class="kicker">03 / Finalidade</div><h2 class="title">Qual é o principal objetivo?</h2><p>O objetivo não é lançar rapidamente algo de qualquer jeito. É testar uma hipótese importante: se a solução proposta realmente ajuda o público que se deseja atender.</p></div><div class="grid">
+<article class="card"><div class="num">VALIDAR</div><h3>Testar a ideia</h3><p>Descobrir se as pessoas demonstram interesse e se a solução atende ao problema identificado.</p></article>
+<article class="card"><div class="num">APRENDER</div><h3>Observar o uso</h3><p>Entender quais partes são fáceis, quais causam dúvidas e o que os usuários sentem falta.</p></article>
+<article class="card"><div class="num">DECIDIR</div><h3>Escolher os próximos passos</h3><p>Usar os resultados para melhorar, mudar a direção ou desenvolver novos recursos.</p></article>
+</div></div></section>
+
+<section class="topic" id="publico"><div class="wrap"><div class="head"><div class="kicker">04 / Usuários</div><h2 class="title">Para quem o MVP será criado?</h2><p>É importante definir um público inicial. Tentar atender todo mundo desde o começo pode deixar o projeto amplo demais e dificultar a avaliação dos resultados.</p></div><div class="split">
+<div class="panel"><h3>Conhecer o público</h3><ul class="points"><li>Quem enfrenta o problema?</li><li>Em que situação essa dificuldade aparece?</li><li>Como as pessoas resolvem isso hoje?</li><li>O que seria uma solução útil para elas?</li></ul></div>
+<div class="panel"><h3>Começar com um grupo menor</h3><p>Uma equipe pode convidar um grupo de pessoas que represente o público desejado para experimentar a primeira versão. As observações desse grupo ajudam a identificar melhorias antes de ampliar o acesso.</p></div>
+</div></div></section>
+
+<section class="topic" id="recursos"><div class="wrap"><div class="head"><div class="kicker">05 / Planejamento</div><h2 class="title">Como escolher as funcionalidades?</h2><p>Uma das decisões mais importantes é separar o que é indispensável do que pode esperar. A pergunta principal é: sem essa função, o usuário ainda consegue resolver o problema central?</p></div><div class="grid">
+<article class="card"><div class="num">ESSENCIAL</div><h3>Entra no MVP</h3><p>Funções diretamente ligadas à necessidade principal e sem as quais a solução não entrega seu valor básico.</p></article>
+<article class="card"><div class="num">IMPORTANTE, MAS DEPOIS</div><h3>Pode esperar</h3><p>Recursos que melhoram a experiência, mas não são necessários para validar a primeira hipótese.</p></article>
+<article class="card"><div class="num">FORA DO FOCO</div><h3>Deixar de lado</h3><p>Ideias interessantes que não contribuem para testar o problema escolhido nesta primeira etapa.</p></article>
+</div></div></section>
+
+<section class="topic" id="etapas"><div class="wrap"><div class="head"><div class="kicker">06 / Desenvolvimento</div><h2 class="title">Etapas para criar um MVP</h2><p>O processo pode ser dividido em passos simples. Cada etapa ajuda a manter o projeto focado no que precisa ser aprendido.</p></div><div class="steps">
+<div class="step"><div class="circle">1</div><h3>Identificar</h3><p>Definir o problema e compreender quem precisa da solução.</p></div>
+<div class="step"><div class="circle">2</div><h3>Planejar</h3><p>Escolher a proposta de valor e as funções essenciais.</p></div>
+<div class="step"><div class="circle">3</div><h3>Construir</h3><p>Desenvolver uma versão simples, funcional e fácil de testar.</p></div>
+<div class="step"><div class="circle">4</div><h3>Aprender</h3><p>Testar, coletar opiniões e decidir o que deve mudar.</p></div>
+</div></div></section>
+
+<section class="topic" id="exemplo"><div class="wrap"><div class="head"><div class="kicker">07 / Exemplo prático</div><h2 class="title">Um aplicativo de entrega</h2><p>Imagine uma equipe que deseja criar um aplicativo para pedir comida. Em vez de desenvolver tudo de uma vez, ela começa pelo caminho básico de realizar um pedido.</p></div><div class="highlight">
+<div class="example-title"><div class="appicon">APP</div><div><h3>Primeira versão do aplicativo</h3><p>O foco é permitir que o cliente encontre um produto e faça um pedido.</p></div></div>
+<div class="features"><div class="feature"><b>01. Ver produtos</b><span>Lista simples com opções disponíveis.</span></div><div class="feature"><b>02. Escolher</b><span>O usuário seleciona o que deseja comprar.</span></div><div class="feature"><b>03. Fazer pedido</b><span>O pedido é enviado para a loja.</span></div></div>
+</div></div></section>
+
+<section class="topic" id="testes"><div class="wrap"><div class="head"><div class="kicker">08 / Validação</div><h2 class="title">Como testar o MVP?</h2><p>Depois de criar a primeira versão, é hora de observar pessoas utilizando a solução em situações próximas do uso real. O teste deve ajudar a responder às perguntas que motivaram o projeto.</p></div><div class="split">
+<div class="panel"><h3>Formas de testar</h3><ul class="points"><li>Convidar usuários para experimentar.</li><li>Observar se conseguem concluir a tarefa.</li><li>Fazer perguntas sobre a experiência.</li><li>Registrar dúvidas, dificuldades e sugestões.</li></ul></div>
+<div class="panel"><h3>O que observar?</h3><p>Se as pessoas entendem a proposta, conseguem usar as funções principais e consideram a solução útil. Também é importante observar o que elas fazem, não apenas o que dizem.</p></div>
+</div></div></section>
+
+<section class="topic" id="metricas"><div class="wrap"><div class="head"><div class="kicker">09 / Resultados</div><h2 class="title">Como saber se está funcionando?</h2><p>As métricas ajudam a transformar impressões em informações que podem orientar decisões. Elas devem estar ligadas ao objetivo que o MVP pretende validar.</p></div><div class="grid">
+<article class="card"><div class="num">INTERESSE</div><h3>Quantidade de pessoas que testaram</h3><p>Ajuda a entender se o público inicial demonstrou vontade de experimentar a solução.</p></article>
+<article class="card"><div class="num">USABILIDADE</div><h3>Conclusão da tarefa principal</h3><p>Mostra se os usuários conseguem realizar a ação mais importante sem grandes dificuldades.</p></article>
+<article class="card"><div class="num">SATISFAÇÃO</div><h3>Opiniões e sugestões</h3><p>Revela como as pessoas avaliam a experiência e quais melhorias consideram importantes.</p></article>
+</div></div></section>
+
+<section class="topic" id="erros"><div class="wrap"><div class="head"><div class="kicker">10 / Cuidados</div><h2 class="title">Erros comuns ao criar um MVP</h2><p>Algumas escolhas podem fazer a equipe perder o foco e gastar recursos sem conseguir aprender o que realmente importa.</p></div><div class="grid">
+<article class="card"><div class="num">ERRO 01</div><h3>Adicionar funções demais</h3><p>Isso aumenta o trabalho e pode atrasar o teste da ideia principal.</p></article>
+<article class="card"><div class="num">ERRO 02</div><h3>Ignorar os usuários</h3><p>Sem ouvir e observar as pessoas, a equipe perde uma das maiores fontes de aprendizado.</p></article>
+<article class="card"><div class="num">ERRO 03</div><h3>Não definir um objetivo</h3><p>Sem uma hipótese clara, fica difícil saber o que o teste deve responder.</p></article>
+</div></div></section>
+
+<section class="topic" id="evolucao"><div class="wrap"><div class="head"><div class="kicker">11 / Próximos passos</div><h2 class="title">O que acontece depois do MVP?</h2><p>O lançamento da primeira versão não significa que o trabalho terminou. Os resultados podem indicar diferentes caminhos para o produto.</p></div><div class="steps">
+<div class="step"><div class="circle">1</div><h3>Analisar</h3><p>Reunir dados, opiniões e dificuldades observadas durante os testes.</p></div>
+<div class="step"><div class="circle">2</div><h3>Priorizar</h3><p>Escolher as melhorias que terão maior impacto para os usuários.</p></div>
+<div class="step"><div class="circle">3</div><h3>Atualizar</h3><p>Corrigir problemas e desenvolver recursos que façam sentido.</p></div>
+<div class="step"><div class="circle">4</div><h3>Testar novamente</h3><p>Verificar se as mudanças melhoraram a solução e continuar aprendendo.</p></div>
+</div></div></section>
+
+<section class="topic" id="comparacao"><div class="wrap"><div class="head"><div class="kicker">12 / Entenda a diferença</div><h2 class="title">MVP e produto completo</h2><p>O MVP é uma etapa de aprendizado. O produto completo é resultado de um processo de desenvolvimento e evolução, com um conjunto mais amplo de funcionalidades.</p></div><table><thead><tr><th>Aspecto</th><th>MVP</th><th>Produto completo</th></tr></thead><tbody>
+<tr><td>Funcionalidades</td><td>Somente as essenciais</td><td>Conjunto mais amplo</td></tr>
+<tr><td>Objetivo</td><td>Testar e aprender</td><td>Atender a diferentes necessidades</td></tr>
+<tr><td>Escopo</td><td>Pequeno e focado</td><td>Mais abrangente</td></tr>
+<tr><td>Evolução</td><td>Orientada pelos primeiros testes</td><td>Continua com melhorias e atualizações</td></tr>
+</tbody></table></div></section>
+
+<section class="topic" id="conclusao"><div class="wrap"><div class="head"><div class="kicker">13 / Conclusão</div><h2 class="title">Começar simples para evoluir melhor</h2><p>O Produto Mínimo Viável ajuda equipes a transformar ideias em soluções testáveis. Com uma primeira versão objetiva, é possível entender as necessidades dos usuários, reduzir incertezas e escolher melhorias com mais segurança.</p></div><div class="quote"><strong>A mensagem principal:</strong> um MVP não busca entregar tudo de uma vez. Ele busca entregar o necessário para testar uma ideia, aprender com a experiência e construir uma solução cada vez melhor.</div></div></section>
+</main>
+<footer><div class="wrap"><b>PRODUTO MÍNIMO VIÁVEL • MVP</b>Começar • Testar • Aprender • Evoluir</div></footer>
+</body></html>

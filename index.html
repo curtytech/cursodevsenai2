@@ -20,11 +20,26 @@
     <script src="assets/ui/animate-ui.js" defer></script>
     <script src="assets/ui/project-assistant.js" defer></script>
     <style>
-        .portal-muted { color: var(--ds-ink-muted); }
-        .portal-secondary { color: var(--ds-ink-secondary); }
-        .portal-ink { color: var(--ds-ink); }
-        .portal-border { border-color: var(--ds-border); }
-        .portal-subtle { background: var(--ds-bg-subtle); }
+        .portal-muted {
+            color: var(--ds-ink-muted);
+        }
+
+        .portal-secondary {
+            color: var(--ds-ink-secondary);
+        }
+
+        .portal-ink {
+            color: var(--ds-ink);
+        }
+
+        .portal-border {
+            border-color: var(--ds-border);
+        }
+
+        .portal-subtle {
+            background: var(--ds-bg-subtle);
+        }
+
         .card-icon-badge {
             width: 2.85rem;
             height: 2.85rem;
@@ -35,9 +50,11 @@
             border: 1px solid var(--ds-border);
             transition: transform 360ms var(--ease-fluid), border-color 300ms var(--ease-standard);
         }
+
         .ux-card:hover .card-icon-badge {
             transform: scale(1.06);
         }
+
         .mobile-drawer {
             max-height: 0;
             opacity: 0;
@@ -49,23 +66,27 @@
                 opacity 340ms var(--ease-standard),
                 transform 420ms var(--ease-fluid);
         }
+
         .mobile-drawer.is-open {
             max-height: 480px;
             opacity: 1;
             pointer-events: auto;
             transform: translateY(0);
         }
+
         .hero-band {
             border-bottom: 1px solid var(--ds-border);
             background: linear-gradient(180deg, rgba(16, 24, 38, 0.42) 0%, transparent 100%);
         }
+
         :root[data-theme="light"] .hero-band {
             background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, transparent 100%);
         }
     </style>
 </head>
 
-<body class="ds-body min-h-screen antialiased" data-assistant-auto-open="true" data-root-prefix="" data-animate-bg="gravity">
+<body class="ds-body min-h-screen antialiased" data-assistant-auto-open="true" data-root-prefix=""
+    data-animate-bg="gravity">
     <!-- Header Sticky Full-Width -->
     <header class="sticky top-0 z-40 w-full px-4 pt-3 sm:px-8 lg:px-12">
         <nav class="ux-glass relative mx-auto flex w-full max-w-[1600px] items-center justify-between gap-4 rounded-2xl px-4 py-3 sm:px-6"
@@ -86,12 +107,12 @@
                 <a href="#projetos-praticos" class="ux-nav-link rounded-lg px-3.5 py-2 text-sm font-medium">Projetos</a>
                 <a href="#materiais" class="ux-nav-link rounded-lg px-3.5 py-2 text-sm font-medium">Materiais</a>
                 <a href="cursos/index.html" class="ux-nav-link rounded-lg px-3.5 py-2 text-sm font-medium">Cursos</a>
-                <a href="trabalhos/trabalhos.html" class="ux-nav-link rounded-lg px-3.5 py-2 text-sm font-medium">Trabalhos</a>
+                <a href="trabalhos/trabalhos.html"
+                    class="ux-nav-link rounded-lg px-3.5 py-2 text-sm font-medium">Trabalhos</a>
             </div>
 
             <div class="hidden items-center gap-2.5 md:flex">
-                <button type="button" data-theme-toggle
-                    class="ux-btn ux-btn-ghost rounded-xl px-3 py-2 text-xs"
+                <button type="button" data-theme-toggle class="ux-btn ux-btn-ghost rounded-xl px-3 py-2 text-xs"
                     aria-label="Alternar tema">
                     <isax-anim name="sun" size="16"></isax-anim>
                     <span data-theme-label>Claro</span>
@@ -104,13 +125,11 @@
             </div>
 
             <div class="flex items-center gap-2 md:hidden">
-                <button type="button" data-theme-toggle
-                    class="ux-btn ux-btn-ghost h-9 w-9 rounded-xl"
+                <button type="button" data-theme-toggle class="ux-btn ux-btn-ghost h-9 w-9 rounded-xl"
                     aria-label="Alternar tema">
                     <isax-anim name="sun" size="17"></isax-anim>
                 </button>
-                <button id="menuToggle" type="button"
-                    class="ux-btn ux-btn-ghost h-9 w-9 rounded-xl"
+                <button id="menuToggle" type="button" class="ux-btn ux-btn-ghost h-9 w-9 rounded-xl"
                     aria-label="Abrir menu" aria-controls="mobileMenu" aria-expanded="false">
                     <isax-anim id="menuToggleIcon" name="menu" size="18"></isax-anim>
                 </button>
@@ -120,23 +139,28 @@
             <div id="mobileMenu"
                 class="mobile-drawer ux-surface absolute left-0 right-0 top-[calc(100%+0.65rem)] z-50 rounded-2xl p-4 md:hidden">
                 <div class="flex flex-col gap-1.5">
-                    <a href="#trilhas" class="mobile-nav-link flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium portal-ink">
+                    <a href="#trilhas"
+                        class="mobile-nav-link flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium portal-ink">
                         <span>Trilhas &amp; Plataformas</span>
                         <isax-anim name="arrow-right" size="15"></isax-anim>
                     </a>
-                    <a href="#projetos-praticos" class="mobile-nav-link flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium portal-ink">
+                    <a href="#projetos-praticos"
+                        class="mobile-nav-link flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium portal-ink">
                         <span>Projetos Práticos</span>
                         <isax-anim name="arrow-right" size="15"></isax-anim>
                     </a>
-                    <a href="#materiais" class="mobile-nav-link flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium portal-ink">
+                    <a href="#materiais"
+                        class="mobile-nav-link flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium portal-ink">
                         <span>Slides &amp; Manuais</span>
                         <isax-anim name="arrow-right" size="15"></isax-anim>
                     </a>
-                    <a href="cursos/index.html" class="mobile-nav-link flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium portal-ink">
+                    <a href="cursos/index.html"
+                        class="mobile-nav-link flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium portal-ink">
                         <span>Plataforma de Cursos</span>
                         <isax-anim name="video-play" size="15"></isax-anim>
                     </a>
-                    <a href="trabalhos/trabalhos.html" class="mobile-nav-link flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium portal-ink">
+                    <a href="trabalhos/trabalhos.html"
+                        class="mobile-nav-link flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium portal-ink">
                         <span>Trabalhos da Turma</span>
                         <isax-anim name="folder-open" size="15"></isax-anim>
                     </a>
@@ -158,19 +182,22 @@
             <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
                 <!-- Coluna Principal Editorial (7 colunas) -->
                 <div class="space-y-6 lg:col-span-7">
-                    <span class="aui-shimmer inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold tracking-wide"
+                    <span
+                        class="aui-shimmer inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold tracking-wide"
                         style="background:var(--ds-accent-soft);border-color:var(--ds-accent-border);color:var(--ds-accent);">
                         <isax-anim name="award" size="15" trigger="ambient"></isax-anim>
                         <span>Desenvolvimento de Sistemas • SENAI DevTarde</span>
                     </span>
 
-                    <h1 data-split-text class="ds-display text-4xl font-extrabold leading-[1.08] portal-ink sm:text-5xl xl:text-6xl">
+                    <h1 data-split-text
+                        class="ds-display text-4xl font-extrabold leading-[1.08] portal-ink sm:text-5xl xl:text-6xl">
                         Central completa de estudos, projetos e código real.
                     </h1>
 
                     <p class="max-w-2xl text-base leading-relaxed portal-secondary sm:text-lg">
                         Explore todo o ecossistema da turma em
-                        <span data-rotate-words="Full-Stack|SQLite &amp; SQL|Vue 3 Reativo|APIs REST|Firebase NoSQL"></span>
+                        <span
+                            data-rotate-words="Full-Stack|SQLite &amp; SQL|Vue 3 Reativo|APIs REST|Firebase NoSQL"></span>
                         com videoaulas, portfólios, aplicações práticas e uma assistente de voz exclusiva do projeto.
                     </p>
 
@@ -200,10 +227,12 @@
                                 </span>
                                 <div>
                                     <p class="ds-display text-sm font-bold portal-ink">Guia do Curso • Ao Vivo</p>
-                                    <p class="text-[11px] portal-muted">Conversa natural por voz com Google Gemini Live</p>
+                                    <p class="text-[11px] portal-muted">Conversa natural por voz com Google Gemini Live
+                                    </p>
                                 </div>
                             </div>
-                            <span class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold"
+                            <span
+                                class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold"
                                 style="background:var(--ds-emerald-soft);border-color:rgba(16,185,129,0.3);color:var(--ds-emerald);">
                                 <isax-anim name="volume-high" size="13" trigger="ambient"></isax-anim>
                                 <span>Gemini Live</span>
@@ -213,15 +242,19 @@
                         <!-- Métricas com Counting Numbers -->
                         <div class="mt-5 grid grid-cols-3 gap-3">
                             <div class="portal-subtle rounded-2xl border p-3.5 text-center portal-border">
-                                <span data-count-to="5" class="ds-display block text-2xl font-extrabold portal-ink">0</span>
+                                <span data-count-to="5"
+                                    class="ds-display block text-2xl font-extrabold portal-ink">0</span>
                                 <span class="text-[11px] font-medium portal-muted">Aulas SQL</span>
                             </div>
                             <div class="portal-subtle rounded-2xl border p-3.5 text-center portal-border">
-                                <span data-count-to="13" class="ds-display block text-2xl font-extrabold" style="color:var(--ds-accent);">0</span>
+                                <span data-count-to="13" class="ds-display block text-2xl font-extrabold"
+                                    style="color:var(--ds-accent);">0</span>
                                 <span class="text-[11px] font-medium portal-muted">Módulos</span>
                             </div>
                             <div class="portal-subtle rounded-2xl border p-3.5 text-center portal-border">
-                                <span data-count-to="46" data-count-suffix="+" class="ds-display block text-2xl font-extrabold" style="color:var(--ds-emerald);">0</span>
+                                <span data-count-to="46" data-count-suffix="+"
+                                    class="ds-display block text-2xl font-extrabold"
+                                    style="color:var(--ds-emerald);">0</span>
                                 <span class="text-[11px] font-medium portal-muted">Ícones Anim.</span>
                             </div>
                         </div>
@@ -236,7 +269,8 @@
                                         <isax-anim name="microphone" size="15"></isax-anim>
                                     </span>
                                     <span class="min-w-0">
-                                        <span class="block truncate text-xs font-bold portal-ink">Conversar ao Vivo</span>
+                                        <span class="block truncate text-xs font-bold portal-ink">Conversar ao
+                                            Vivo</span>
                                         <span class="block truncate text-[11px] portal-muted">Voz natural pt-BR</span>
                                     </span>
                                 </span>
@@ -251,7 +285,8 @@
                                         <isax-anim name="video-play" size="15"></isax-anim>
                                     </span>
                                     <span class="min-w-0">
-                                        <span class="block truncate text-xs font-bold portal-ink">Cursos &amp; Aulas</span>
+                                        <span class="block truncate text-xs font-bold portal-ink">Cursos &amp;
+                                            Aulas</span>
                                         <span class="block truncate text-[11px] portal-muted">Playlists e SQL</span>
                                     </span>
                                 </span>
@@ -263,7 +298,8 @@
             </div>
 
             <!-- Barra de Busca + Sliding Pill Tabs (Animate UI Motion Highlight) -->
-            <div class="ux-surface mt-10 flex flex-col gap-3 rounded-2xl p-3 sm:flex-row sm:items-center sm:justify-between sm:p-4" data-reveal data-reveal-delay="140">
+            <div class="ux-surface mt-10 flex flex-col gap-3 rounded-2xl p-3 sm:flex-row sm:items-center sm:justify-between sm:p-4"
+                data-reveal data-reveal-delay="140">
                 <div class="relative flex-1 max-w-xl">
                     <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 portal-muted">
                         <isax-anim name="search" size="18"></isax-anim>
@@ -273,7 +309,9 @@
                         class="ux-input w-full rounded-xl py-2.5 pl-10 pr-4 text-sm">
                 </div>
 
-                <div data-sliding-tabs class="inline-flex flex-wrap items-center gap-1 rounded-xl p-1 portal-subtle border portal-border" role="tablist" aria-label="Filtrar por categoria">
+                <div data-sliding-tabs
+                    class="inline-flex flex-wrap items-center gap-1 rounded-xl p-1 portal-subtle border portal-border"
+                    role="tablist" aria-label="Filtrar por categoria">
                     <button type="button" role="tab" data-filter="all"
                         class="portal-filter-btn is-tab-active ux-btn rounded-xl border border-transparent px-4 py-2 text-xs">
                         Todos
@@ -301,18 +339,23 @@
         <section id="trilhas" class="scroll-mt-28 space-y-6" data-section-group="trilhas">
             <div class="flex flex-wrap items-end justify-between gap-2" data-reveal>
                 <div>
-                    <p class="ds-mono text-xs font-semibold uppercase tracking-wider" style="color:var(--ds-accent);">01 • Plataforma Integrada</p>
-                    <h2 class="ds-display mt-1 text-2xl font-bold portal-ink sm:text-3xl">Trilhas &amp; Recursos da Turma</h2>
+                    <p class="ds-mono text-xs font-semibold uppercase tracking-wider" style="color:var(--ds-accent);">01
+                        • Plataforma Integrada</p>
+                    <h2 class="ds-display mt-1 text-2xl font-bold portal-ink sm:text-3xl">Trilhas &amp; Recursos da
+                        Turma</h2>
                 </div>
                 <span class="text-xs portal-muted">Ambientes ativos com persistência em nuvem e SQLite</span>
             </div>
 
             <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
                 <!-- CARD 1: Alunos DevTarde -->
-                <article data-spotlight-card class="portal-card ux-card flex flex-col rounded-3xl p-6 sm:p-8 xl:col-span-6"
-                    data-category="trilhas" data-keywords="alunos devtarde matriculas curriculos gestao turma" data-reveal data-reveal-delay="40">
+                <article data-spotlight-card
+                    class="portal-card ux-card flex flex-col rounded-3xl p-6 sm:p-8 xl:col-span-6"
+                    data-category="trilhas" data-keywords="alunos devtarde matriculas curriculos gestao turma"
+                    data-reveal data-reveal-delay="40">
                     <div class="mb-4 flex items-center justify-between gap-3">
-                        <span class="card-icon-badge" style="background:var(--ds-accent-soft);border-color:var(--ds-accent-border);color:var(--ds-accent);">
+                        <span class="card-icon-badge"
+                            style="background:var(--ds-accent-soft);border-color:var(--ds-accent-border);color:var(--ds-accent);">
                             <isax-anim name="users" size="23"></isax-anim>
                         </span>
                         <span class="rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-wider"
@@ -322,10 +365,12 @@
                     </div>
                     <h3 class="ds-display text-xl font-bold portal-ink sm:text-2xl">Alunos DevTarde</h3>
                     <p class="mt-2.5 text-sm leading-relaxed portal-secondary">
-                        Gerencie matrículas, contatos de WhatsApp e visualize os currículos e portfólios profissionais dos alunos com sincronização em nuvem e fallback local.
+                        Gerencie matrículas, contatos de WhatsApp e visualize os currículos e portfólios profissionais
+                        dos alunos com sincronização em nuvem e fallback local.
                     </p>
                     <div class="mt-auto pt-6">
-                        <button id="openStudentsApp" type="button" data-magnetic class="ux-btn ux-btn-primary rounded-xl px-5 py-2.5 text-xs">
+                        <button id="openStudentsApp" type="button" data-magnetic
+                            class="ux-btn ux-btn-primary rounded-xl px-5 py-2.5 text-xs">
                             <span>Acessar Alunos DevTarde</span>
                             <isax-anim name="arrow-right" size="16"></isax-anim>
                         </button>
@@ -333,10 +378,13 @@
                 </article>
 
                 <!-- CARD 2: Cursos & Videoaulas -->
-                <article data-spotlight-card class="portal-card ux-card flex flex-col rounded-3xl p-6 sm:p-8 xl:col-span-6"
-                    data-category="trilhas" data-keywords="cursos videoaulas youtube playlists aulas player" data-reveal data-reveal-delay="100">
+                <article data-spotlight-card
+                    class="portal-card ux-card flex flex-col rounded-3xl p-6 sm:p-8 xl:col-span-6"
+                    data-category="trilhas" data-keywords="cursos videoaulas youtube playlists aulas player" data-reveal
+                    data-reveal-delay="100">
                     <div class="mb-4 flex items-center justify-between gap-3">
-                        <span class="card-icon-badge" style="background:var(--ds-indigo-soft);border-color:rgba(129,140,248,0.3);color:var(--ds-indigo);">
+                        <span class="card-icon-badge"
+                            style="background:var(--ds-indigo-soft);border-color:rgba(129,140,248,0.3);color:var(--ds-indigo);">
                             <isax-anim name="video-play" size="23"></isax-anim>
                         </span>
                         <span class="rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-wider"
@@ -344,12 +392,15 @@
                             Videoaulas
                         </span>
                     </div>
-                    <h3 class="ds-display text-xl font-bold portal-ink sm:text-2xl">Plataforma de Cursos &amp; Videoaulas</h3>
+                    <h3 class="ds-display text-xl font-bold portal-ink sm:text-2xl">Plataforma de Cursos &amp;
+                        Videoaulas</h3>
                     <p class="mt-2.5 text-sm leading-relaxed portal-secondary">
-                        Assista às playlists de conteúdo da turma, navegue pelas aulas ordenadas no player e cadastre novos módulos conectados ao Cloudflare D1.
+                        Assista às playlists de conteúdo da turma, navegue pelas aulas ordenadas no player e cadastre
+                        novos módulos conectados ao Cloudflare D1.
                     </p>
                     <div class="mt-auto pt-6">
-                        <a href="cursos/index.html" data-magnetic class="ux-btn ux-btn-primary rounded-xl px-5 py-2.5 text-xs">
+                        <a href="cursos/index.html" data-magnetic
+                            class="ux-btn ux-btn-primary rounded-xl px-5 py-2.5 text-xs">
                             <span>Acessar Cursos</span>
                             <isax-anim name="arrow-right" size="16"></isax-anim>
                         </a>
@@ -357,10 +408,13 @@
                 </article>
 
                 <!-- CARD 3: Trabalhos da Turma -->
-                <article data-spotlight-card class="portal-card ux-card flex flex-col rounded-3xl p-6 sm:p-8 xl:col-span-6"
-                    data-category="trilhas" data-keywords="trabalhos turma portfolio apresentacoes upload r2 link pin" data-reveal data-reveal-delay="160">
+                <article data-spotlight-card
+                    class="portal-card ux-card flex flex-col rounded-3xl p-6 sm:p-8 xl:col-span-6"
+                    data-category="trilhas" data-keywords="trabalhos turma portfolio apresentacoes upload r2 link pin"
+                    data-reveal data-reveal-delay="160">
                     <div class="mb-4 flex items-center justify-between gap-3">
-                        <span class="card-icon-badge" style="background:var(--ds-amber-soft);border-color:rgba(245,158,11,0.3);color:var(--ds-amber);">
+                        <span class="card-icon-badge"
+                            style="background:var(--ds-amber-soft);border-color:rgba(245,158,11,0.3);color:var(--ds-amber);">
                             <isax-anim name="folder-open" size="23"></isax-anim>
                         </span>
                         <span class="rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-wider"
@@ -370,7 +424,8 @@
                     </div>
                     <h3 class="ds-display text-xl font-bold portal-ink sm:text-2xl">Trabalhos da Turma</h3>
                     <p class="mt-2.5 text-sm leading-relaxed portal-secondary">
-                        Explore as apresentações interativas publicadas pelos alunos ou publique seu projeto via upload de arquivos (R2) ou link HTTPS público.
+                        Explore as apresentações interativas publicadas pelos alunos ou publique seu projeto via upload
+                        de arquivos (R2) ou link HTTPS público.
                     </p>
                     <div class="mt-auto pt-6">
                         <a href="trabalhos/trabalhos.html" class="ux-btn ux-btn-ghost rounded-xl px-5 py-2.5 text-xs">
@@ -381,10 +436,13 @@
                 </article>
 
                 <!-- CARD 4: Módulo Banco de Dados -->
-                <article data-spotlight-card class="portal-card ux-card flex flex-col rounded-3xl p-6 sm:p-8 xl:col-span-6"
-                    data-category="trilhas" data-keywords="banco de dados sql modelagem sgbd big data aulas" data-reveal data-reveal-delay="220">
+                <article data-spotlight-card
+                    class="portal-card ux-card flex flex-col rounded-3xl p-6 sm:p-8 xl:col-span-6"
+                    data-category="trilhas" data-keywords="banco de dados sql modelagem sgbd big data aulas" data-reveal
+                    data-reveal-delay="220">
                     <div class="mb-4 flex items-center justify-between gap-3">
-                        <span class="card-icon-badge" style="background:var(--ds-emerald-soft);border-color:rgba(16,185,129,0.3);color:var(--ds-emerald);">
+                        <span class="card-icon-badge"
+                            style="background:var(--ds-emerald-soft);border-color:rgba(16,185,129,0.3);color:var(--ds-emerald);">
                             <isax-anim name="database" size="23"></isax-anim>
                         </span>
                         <span class="rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-wider"
@@ -394,10 +452,12 @@
                     </div>
                     <h3 class="ds-display text-xl font-bold portal-ink sm:text-2xl">Banco de Dados</h3>
                     <p class="mt-2.5 text-sm leading-relaxed portal-secondary">
-                        Acesse as 5 aulas completas sobre fundamentos, arquitetura e modelagem, SGBDs, comandos SQL avançados, segurança e Big Data.
+                        Acesse as 5 aulas completas sobre fundamentos, arquitetura e modelagem, SGBDs, comandos SQL
+                        avançados, segurança e Big Data.
                     </p>
                     <div class="mt-auto pt-6">
-                        <a href="Modulos/BancoDeDados/repositorio.html" class="ux-btn ux-btn-ghost rounded-xl px-5 py-2.5 text-xs">
+                        <a href="Modulos/BancoDeDados/repositorio.html"
+                            class="ux-btn ux-btn-ghost rounded-xl px-5 py-2.5 text-xs">
                             <span>Acessar Módulo</span>
                             <isax-anim name="arrow-right" size="16"></isax-anim>
                         </a>
@@ -405,10 +465,14 @@
                 </article>
 
                 <!-- CARD 5: Módulo Testes de Sistema -->
-                <article data-spotlight-card class="portal-card ux-card flex flex-col rounded-3xl p-6 sm:p-8 xl:col-span-12"
-                    data-category="trilhas" data-keywords="testes de sistema qa qualidade software apresentacao exercicios" data-reveal data-reveal-delay="260">
+                <article data-spotlight-card
+                    class="portal-card ux-card flex flex-col rounded-3xl p-6 sm:p-8 xl:col-span-12"
+                    data-category="trilhas"
+                    data-keywords="testes de sistema qa qualidade software apresentacao exercicios playwright requisitos funcionais documentacao e2e relatorio produto minimo viavel mvp"
+                    data-reveal data-reveal-delay="260">
                     <div class="mb-4 flex items-center justify-between gap-3">
-                        <span class="card-icon-badge" style="background:var(--ds-amber-soft);border-color:rgba(245,158,11,0.3);color:var(--ds-amber);">
+                        <span class="card-icon-badge"
+                            style="background:var(--ds-amber-soft);border-color:rgba(245,158,11,0.3);color:var(--ds-amber);">
                             <isax-anim name="tick-circle" size="23"></isax-anim>
                         </span>
                         <span class="rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-wider"
@@ -418,33 +482,49 @@
                     </div>
                     <h3 class="ds-display text-xl font-bold portal-ink sm:text-2xl">Testes de Sistema</h3>
                     <p class="mt-2.5 max-w-3xl text-sm leading-relaxed portal-secondary">
-                        Apresentação interativa sobre Testes de Sistema e Garantia da Qualidade (QA), acompanhada de exercícios práticos para fixação.
+                        Apresentação interativa sobre Testes de Sistema e Garantia da Qualidade (QA), acompanhada de
+                        exercícios práticos para fixação.
                     </p>
                     <div class="mt-auto flex flex-wrap gap-3 pt-6">
-                        <a href="Modulos/TestesDeSistema/apresentacao_testes_de_sistema.html" data-magnetic class="ux-btn ux-btn-primary rounded-xl px-5 py-2.5 text-xs">
+                        <a href="Modulos/TestesDeSistema/apresentacao_testes_de_sistema.html" data-magnetic
+                            class="ux-btn ux-btn-primary rounded-xl px-5 py-2.5 text-xs">
                             <span>Abrir Apresentação</span>
                             <isax-anim name="arrow-right" size="16"></isax-anim>
                         </a>
-                        <a href="Modulos/TestesDeSistema/teste_exercicio.html" class="ux-btn ux-btn-ghost rounded-xl px-5 py-2.5 text-xs">
+                        <a href="Modulos/TestesDeSistema/teste_exercicio.html"
+                            class="ux-btn ux-btn-ghost rounded-xl px-5 py-2.5 text-xs">
                             <span>Exercício 1</span>
                             <isax-anim name="arrow-right" size="15"></isax-anim>
                         </a>
-                        <a href="Modulos/TestesDeSistema/teste_exercicio_2.html" class="ux-btn ux-btn-ghost rounded-xl px-5 py-2.5 text-xs">
+                        <a href="Modulos/TestesDeSistema/teste_exercicio_2.html"
+                            class="ux-btn ux-btn-ghost rounded-xl px-5 py-2.5 text-xs">
                             <span>Exercício 2</span>
                             <isax-anim name="arrow-right" size="15"></isax-anim>
                         </a>
-                        <a href="Modulos/TestesDeSistema/manual_play_wright.html" class="ux-btn ux-btn-ghost rounded-xl px-5 py-2.5 text-xs">
+                        <a href="Modulos/TestesDeSistema/manual_play_wright.html"
+                            class="ux-btn ux-btn-ghost rounded-xl px-5 py-2.5 text-xs">
                             <span>Manual Playwright</span>
                             <isax-anim name="arrow-right" size="15"></isax-anim>
                         </a>
-                        <a href="Modulos/TestesDeSistema/requisitosfuncionais.html" class="ux-btn ux-btn-ghost rounded-xl px-5 py-2.5 text-xs">
+                        <a href="Modulos/TestesDeSistema/requisitosfuncionais.html"
+                            class="ux-btn ux-btn-ghost rounded-xl px-5 py-2.5 text-xs">
                             <span>Requisitos Funcionais</span>
                             <isax-anim name="arrow-right" size="15"></isax-anim>
                         </a>
-                        <a href="Modulos/TestesDeSistema/av1.html" class="ux-btn ux-btn-ghost rounded-xl px-5 py-2.5 text-xs">
-                            <span>Prova</span>
+
+                        <a href="Modulos/TestesDeSistema/documentacao_de_testes_e2e.html"
+                            class="ux-btn ux-btn-ghost rounded-xl px-5 py-2.5 text-xs">
+                            <span>Documentação de Testes E2E</span>
                             <isax-anim name="arrow-right" size="15"></isax-anim>
                         </a>
+                        <a href="Modulos/TestesDeSistema/produto_minimo_viavel.html"
+                            class="ux-btn ux-btn-ghost rounded-xl px-5 py-2.5 text-xs">
+                            <span>Produto Mínimo Viável (MVP)</span>
+                            <isax-anim name="arrow-right" size="15"></isax-anim>
+                        </a>
+                        <a href="Modulos/TestesDeSistema/av1.html"
+                            class="ux-btn ux-btn-ghost rounded-xl px-5 py-2.5 text-xs">
+                            <span>Prova</span>
                     </div>
                 </article>
             </div>
@@ -454,27 +534,33 @@
         <section id="projetos-praticos" class="scroll-mt-28 space-y-6" data-section-group="projetos">
             <div class="flex flex-wrap items-end justify-between gap-2" data-reveal>
                 <div>
-                    <p class="ds-mono text-xs font-semibold uppercase tracking-wider" style="color:var(--ds-emerald);">02 • Hands-on</p>
-                    <h2 class="ds-display mt-1 text-2xl font-bold portal-ink sm:text-3xl">Projetos Práticos em Código</h2>
+                    <p class="ds-mono text-xs font-semibold uppercase tracking-wider" style="color:var(--ds-emerald);">
+                        02 • Hands-on</p>
+                    <h2 class="ds-display mt-1 text-2xl font-bold portal-ink sm:text-3xl">Projetos Práticos em Código
+                    </h2>
                 </div>
                 <span class="text-xs portal-muted">Aplicações Vue 3 conectadas à API Node.js + SQLite</span>
             </div>
 
             <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
                 <article data-spotlight-card class="portal-card ux-card flex flex-col rounded-3xl p-6 sm:p-7"
-                    data-category="projetos" data-keywords="front-vue vuejs lista tarefas tasks api sqlite crud" data-reveal data-reveal-delay="50">
+                    data-category="projetos" data-keywords="front-vue vuejs lista tarefas tasks api sqlite crud"
+                    data-reveal data-reveal-delay="50">
                     <div class="mb-4 flex items-center justify-between">
-                        <span class="card-icon-badge" style="background:var(--ds-emerald-soft);border-color:rgba(16,185,129,0.3);color:var(--ds-emerald);">
+                        <span class="card-icon-badge"
+                            style="background:var(--ds-emerald-soft);border-color:rgba(16,185,129,0.3);color:var(--ds-emerald);">
                             <isax-anim name="tick-circle" size="22"></isax-anim>
                         </span>
                         <span class="ds-mono text-[11px] portal-muted">projects/front-vue</span>
                     </div>
                     <h3 class="ds-display text-xl font-bold portal-ink">Task List Vue 3 + SQLite</h3>
                     <p class="mt-2 text-sm leading-relaxed portal-secondary">
-                        Workspace amplo de tarefas com anel de progresso circular, filtros com pílula deslizante, edição inline e persistência real no SQLite.
+                        Workspace amplo de tarefas com anel de progresso circular, filtros com pílula deslizante, edição
+                        inline e persistência real no SQLite.
                     </p>
                     <div class="mt-auto pt-6">
-                        <a href="projects/front-vue/index.html" data-magnetic class="ux-btn ux-btn-primary w-full rounded-xl px-4 py-2.5 text-xs">
+                        <a href="projects/front-vue/index.html" data-magnetic
+                            class="ux-btn ux-btn-primary w-full rounded-xl px-4 py-2.5 text-xs">
                             <span>Abrir Workspace Vue</span>
                             <isax-anim name="arrow-right" size="15"></isax-anim>
                         </a>
@@ -482,19 +568,23 @@
                 </article>
 
                 <article data-spotlight-card class="portal-card ux-card flex flex-col rounded-3xl p-6 sm:p-7"
-                    data-category="projetos" data-keywords="frontend vue modal sweetalert2 toast lista tarefas" data-reveal data-reveal-delay="110">
+                    data-category="projetos" data-keywords="frontend vue modal sweetalert2 toast lista tarefas"
+                    data-reveal data-reveal-delay="110">
                     <div class="mb-4 flex items-center justify-between">
-                        <span class="card-icon-badge" style="background:var(--ds-accent-soft);border-color:var(--ds-accent-border);color:var(--ds-accent);">
+                        <span class="card-icon-badge"
+                            style="background:var(--ds-accent-soft);border-color:var(--ds-accent-border);color:var(--ds-accent);">
                             <isax-anim name="sliders" size="22"></isax-anim>
                         </span>
                         <span class="ds-mono text-[11px] portal-muted">projects/frontend</span>
                     </div>
                     <h3 class="ds-display text-xl font-bold portal-ink">Task List Modal &amp; Alerts</h3>
                     <p class="mt-2 text-sm leading-relaxed portal-secondary">
-                        Variação full-width com modal de confirmação de exclusão, alertas toast SweetAlert2, progresso visual e atalhos de teclado.
+                        Variação full-width com modal de confirmação de exclusão, alertas toast SweetAlert2, progresso
+                        visual e atalhos de teclado.
                     </p>
                     <div class="mt-auto pt-6">
-                        <a href="projects/frontend/index.html" class="ux-btn ux-btn-ghost w-full rounded-xl px-4 py-2.5 text-xs">
+                        <a href="projects/frontend/index.html"
+                            class="ux-btn ux-btn-ghost w-full rounded-xl px-4 py-2.5 text-xs">
                             <span>Abrir Variação</span>
                             <isax-anim name="arrow-right" size="15"></isax-anim>
                         </a>
@@ -502,19 +592,25 @@
                 </article>
 
                 <article data-spotlight-card class="portal-card ux-card flex flex-col rounded-3xl p-6 sm:p-7"
-                    data-category="projetos" data-keywords="node-api backend express sqlite migrations rotas rest users tasks voz gemini" data-reveal data-reveal-delay="170">
+                    data-category="projetos"
+                    data-keywords="node-api backend express sqlite migrations rotas rest users tasks voz gemini"
+                    data-reveal data-reveal-delay="170">
                     <div class="mb-4 flex items-center justify-between">
-                        <span class="card-icon-badge" style="background:var(--ds-indigo-soft);border-color:rgba(129,140,248,0.3);color:var(--ds-indigo);">
+                        <span class="card-icon-badge"
+                            style="background:var(--ds-indigo-soft);border-color:rgba(129,140,248,0.3);color:var(--ds-indigo);">
                             <isax-anim name="terminal" size="22"></isax-anim>
                         </span>
                         <span class="ds-mono text-[11px] portal-muted">projects/node-api</span>
                     </div>
                     <h3 class="ds-display text-xl font-bold portal-ink">Node.js API + SQLite</h3>
                     <p class="mt-2 text-sm leading-relaxed portal-secondary">
-                        Backend REST em camadas do curso com endpoints <code class="ds-mono text-xs">/api/users</code> e <code class="ds-mono text-xs">/api/tasks</code> persistidos em SQLite, além de integração nativa com Gemini Live na Vercel.
+                        Backend REST em camadas do curso com endpoints <code class="ds-mono text-xs">/api/users</code> e
+                        <code class="ds-mono text-xs">/api/tasks</code> persistidos em SQLite, além de integração nativa
+                        com Gemini Live na Vercel.
                     </p>
                     <div class="mt-auto pt-6">
-                        <button type="button" data-open-voice-guide class="ux-btn ux-btn-ghost w-full rounded-xl px-4 py-2.5 text-xs">
+                        <button type="button" data-open-voice-guide
+                            class="ux-btn ux-btn-ghost w-full rounded-xl px-4 py-2.5 text-xs">
                             <isax-anim name="microphone" size="15"></isax-anim>
                             <span>Perguntar por Voz sobre a API</span>
                         </button>
@@ -527,20 +623,25 @@
         <section id="materiais" class="scroll-mt-28 space-y-6" data-section-group="materiais">
             <div class="flex flex-wrap items-end justify-between gap-2" data-reveal>
                 <div>
-                    <p class="ds-mono text-xs font-semibold uppercase tracking-wider" style="color:var(--ds-amber);">03 • Documentação</p>
-                    <h2 class="ds-display mt-1 text-2xl font-bold portal-ink sm:text-3xl">Slides, Manuais &amp; Referências</h2>
+                    <p class="ds-mono text-xs font-semibold uppercase tracking-wider" style="color:var(--ds-amber);">03
+                        • Documentação</p>
+                    <h2 class="ds-display mt-1 text-2xl font-bold portal-ink sm:text-3xl">Slides, Manuais &amp;
+                        Referências</h2>
                 </div>
                 <span class="text-xs portal-muted">Material de apoio das aulas teóricas e práticas</span>
             </div>
 
             <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 <article data-spotlight-card class="portal-card ux-card flex flex-col rounded-3xl p-6"
-                    data-category="materiais" data-keywords="node express api rest slides arquitetura backend" data-reveal data-reveal-delay="40">
+                    data-category="materiais" data-keywords="node express api rest slides arquitetura backend"
+                    data-reveal data-reveal-delay="40">
                     <div class="mb-3 flex items-center justify-between">
-                        <span class="card-icon-badge" style="background:var(--ds-emerald-soft);border-color:rgba(16,185,129,0.3);color:var(--ds-emerald);">
+                        <span class="card-icon-badge"
+                            style="background:var(--ds-emerald-soft);border-color:rgba(16,185,129,0.3);color:var(--ds-emerald);">
                             <isax-anim name="code" size="20"></isax-anim>
                         </span>
-                        <span class="text-[11px] font-semibold uppercase tracking-wider portal-muted">Slides • Backend</span>
+                        <span class="text-[11px] font-semibold uppercase tracking-wider portal-muted">Slides •
+                            Backend</span>
                     </div>
                     <h3 class="ds-display text-lg font-bold portal-ink">Node.js, Express &amp; APIs REST</h3>
                     <p class="mt-2 text-sm leading-relaxed portal-secondary">
@@ -555,19 +656,23 @@
                 </article>
 
                 <article data-spotlight-card class="portal-card ux-card flex flex-col rounded-3xl p-6"
-                    data-category="materiais" data-keywords="firebase firestore nosql manual banco colecoes documentos" data-reveal data-reveal-delay="90">
+                    data-category="materiais" data-keywords="firebase firestore nosql manual banco colecoes documentos"
+                    data-reveal data-reveal-delay="90">
                     <div class="mb-3 flex items-center justify-between">
-                        <span class="card-icon-badge" style="background:var(--ds-amber-soft);border-color:rgba(245,158,11,0.3);color:var(--ds-amber);">
+                        <span class="card-icon-badge"
+                            style="background:var(--ds-amber-soft);border-color:rgba(245,158,11,0.3);color:var(--ds-amber);">
                             <isax-anim name="flame" size="20"></isax-anim>
                         </span>
-                        <span class="text-[11px] font-semibold uppercase tracking-wider portal-muted">Manual • NoSQL</span>
+                        <span class="text-[11px] font-semibold uppercase tracking-wider portal-muted">Manual •
+                            NoSQL</span>
                     </div>
                     <h3 class="ds-display text-lg font-bold portal-ink">Firebase &amp; Firestore</h3>
                     <p class="mt-2 text-sm leading-relaxed portal-secondary">
                         Manual interativo sobre Firebase, Firestore, coleções, documentos e consultas em tempo real.
                     </p>
                     <div class="mt-auto pt-5">
-                        <a href="documents/manual-firebase-firestore.html" class="ux-btn ux-btn-ghost rounded-xl px-4 py-2 text-xs">
+                        <a href="documents/manual-firebase-firestore.html"
+                            class="ux-btn ux-btn-ghost rounded-xl px-4 py-2 text-xs">
                             <span>Abrir Manual</span>
                             <isax-anim name="arrow-right" size="15"></isax-anim>
                         </a>
@@ -575,9 +680,11 @@
                 </article>
 
                 <article data-spotlight-card class="portal-card ux-card flex flex-col rounded-3xl p-6"
-                    data-category="materiais" data-keywords="html css apresentacao fundamentos web" data-reveal data-reveal-delay="140">
+                    data-category="materiais" data-keywords="html css apresentacao fundamentos web" data-reveal
+                    data-reveal-delay="140">
                     <div class="mb-3 flex items-center justify-between">
-                        <span class="card-icon-badge" style="background:var(--ds-indigo-soft);border-color:rgba(129,140,248,0.3);color:var(--ds-indigo);">
+                        <span class="card-icon-badge"
+                            style="background:var(--ds-indigo-soft);border-color:rgba(129,140,248,0.3);color:var(--ds-indigo);">
                             <isax-anim name="file-text" size="20"></isax-anim>
                         </span>
                         <span class="text-[11px] font-semibold uppercase tracking-wider portal-muted">Fundamentos</span>
@@ -595,9 +702,11 @@
                 </article>
 
                 <article data-spotlight-card class="portal-card ux-card flex flex-col rounded-3xl p-6"
-                    data-category="materiais" data-keywords="tailwindcss tailwind gemini guia estudos css" data-reveal data-reveal-delay="190">
+                    data-category="materiais" data-keywords="tailwindcss tailwind gemini guia estudos css" data-reveal
+                    data-reveal-delay="190">
                     <div class="mb-3 flex items-center justify-between">
-                        <span class="card-icon-badge" style="background:var(--ds-accent-soft);border-color:var(--ds-accent-border);color:var(--ds-accent);">
+                        <span class="card-icon-badge"
+                            style="background:var(--ds-accent-soft);border-color:var(--ds-accent-border);color:var(--ds-accent);">
                             <isax-anim name="book" size="20"></isax-anim>
                         </span>
                         <span class="text-[11px] font-semibold uppercase tracking-wider portal-muted">Externo</span>
@@ -617,7 +726,8 @@
                 </article>
 
                 <article data-spotlight-card class="portal-card ux-card flex flex-col rounded-3xl p-6"
-                    data-category="materiais" data-keywords="github repositorio git codigo fonte curso" data-reveal data-reveal-delay="240">
+                    data-category="materiais" data-keywords="github repositorio git codigo fonte curso" data-reveal
+                    data-reveal-delay="240">
                     <div class="mb-3 flex items-center justify-between">
                         <span class="card-icon-badge" style="background:var(--ds-bg-subtle);color:var(--ds-ink);">
                             <isax-anim name="git-branch" size="20"></isax-anim>
@@ -638,12 +748,14 @@
                 </article>
 
                 <article data-spotlight-card class="portal-card ux-card flex flex-col rounded-3xl p-6"
-                    data-category="materiais" data-keywords="manual git github versionamento commits branches" data-reveal data-reveal-delay="290">
+                    data-category="materiais" data-keywords="manual git github versionamento commits branches"
+                    data-reveal data-reveal-delay="290">
                     <div class="mb-3 flex items-center justify-between">
                         <span class="card-icon-badge" style="background:var(--ds-bg-subtle);color:var(--ds-ink);">
                             <isax-anim name="book" size="20"></isax-anim>
                         </span>
-                        <span class="text-[11px] font-semibold uppercase tracking-wider portal-muted">Versionamento</span>
+                        <span
+                            class="text-[11px] font-semibold uppercase tracking-wider portal-muted">Versionamento</span>
                     </div>
                     <h3 class="ds-display text-lg font-bold portal-ink">Manual de Git e GitHub</h3>
                     <p class="mt-2 text-sm leading-relaxed portal-secondary">
@@ -659,20 +771,78 @@
                 </article>
 
                 <article data-spotlight-card class="portal-card ux-card flex flex-col rounded-3xl p-6"
-                    data-category="materiais" data-keywords="playwright javascript testes automacao e2e manual navegador" data-reveal data-reveal-delay="340">
+                    data-category="materiais"
+                    data-keywords="playwright javascript testes automacao e2e manual navegador" data-reveal
+                    data-reveal-delay="340">
                     <div class="mb-3 flex items-center justify-between">
-                        <span class="card-icon-badge" style="background:var(--ds-emerald-soft);border-color:rgba(16,185,129,0.3);color:var(--ds-emerald);">
+                        <span class="card-icon-badge"
+                            style="background:var(--ds-emerald-soft);border-color:rgba(16,185,129,0.3);color:var(--ds-emerald);">
                             <isax-anim name="code" size="20"></isax-anim>
                         </span>
-                        <span class="text-[11px] font-semibold uppercase tracking-wider portal-muted">Manual • Automação</span>
+                        <span class="text-[11px] font-semibold uppercase tracking-wider portal-muted">Manual •
+                            Automação</span>
                     </div>
                     <h3 class="ds-display text-lg font-bold portal-ink">Manual Playwright JS</h3>
                     <p class="mt-2 text-sm leading-relaxed portal-secondary">
-                        Guia prático de testes E2E e automação de navegador com Playwright em JavaScript, exemplos e comandos.
+                        Guia prático de testes E2E e automação de navegador com Playwright em JavaScript, exemplos e
+                        comandos.
                     </p>
                     <div class="mt-auto pt-5">
-                        <a href="Modulos/TestesDeSistema/manual_play_wright.html" class="ux-btn ux-btn-ghost rounded-xl px-4 py-2 text-xs">
+                        <a href="Modulos/TestesDeSistema/manual_play_wright.html"
+                            class="ux-btn ux-btn-ghost rounded-xl px-4 py-2 text-xs">
                             <span>Abrir Manual</span>
+                            <isax-anim name="arrow-right" size="15"></isax-anim>
+                        </a>
+                    </div>
+                </article>
+
+                <article data-spotlight-card class="portal-card ux-card flex flex-col rounded-3xl p-6"
+                    data-category="materiais"
+                    data-keywords="testes e2e documentacao qa relatorio evidencias pdf end-to-end" data-reveal
+                    data-reveal-delay="390">
+                    <div class="mb-3 flex items-center justify-between">
+                        <span class="card-icon-badge"
+                            style="background:var(--ds-indigo-soft);border-color:rgba(129,140,248,0.3);color:var(--ds-indigo);">
+                            <isax-anim name="file-text" size="20"></isax-anim>
+                        </span>
+                        <span class="text-[11px] font-semibold uppercase tracking-wider portal-muted">QA •
+                            Documentação</span>
+                    </div>
+                    <h3 class="ds-display text-lg font-bold portal-ink">Documentação de Testes E2E</h3>
+                    <p class="mt-2 text-sm leading-relaxed portal-secondary">
+                        Ferramenta estruturada para documentar cenários de testes End-to-End (E2E), registrar evidências
+                        e exportar relatórios em PDF.
+                    </p>
+                    <div class="mt-auto pt-5">
+                        <a href="Modulos/TestesDeSistema/documentacao_de_testes_e2e.html"
+                            class="ux-btn ux-btn-ghost rounded-xl px-4 py-2 text-xs">
+                            <span>Abrir Documentação</span>
+                            <isax-anim name="arrow-right" size="15"></isax-anim>
+                        </a>
+                    </div>
+                </article>
+
+                <article data-spotlight-card class="portal-card ux-card flex flex-col rounded-3xl p-6"
+                    data-category="materiais"
+                    data-keywords="produto minimo viavel mvp planejamento validacao metricas escopo apresentacao"
+                    data-reveal data-reveal-delay="440">
+                    <div class="mb-3 flex items-center justify-between">
+                        <span class="card-icon-badge"
+                            style="background:var(--ds-emerald-soft);border-color:rgba(16,185,129,0.3);color:var(--ds-emerald);">
+                            <isax-anim name="layers" size="20"></isax-anim>
+                        </span>
+                        <span class="text-[11px] font-semibold uppercase tracking-wider portal-muted">Apresentação •
+                            Produto</span>
+                    </div>
+                    <h3 class="ds-display text-lg font-bold portal-ink">Produto Mínimo Viável (MVP)</h3>
+                    <p class="mt-2 text-sm leading-relaxed portal-secondary">
+                        Conceito, definição de escopo essencial, etapas de desenvolvimento, validação com usuários e
+                        métricas de um MVP.
+                    </p>
+                    <div class="mt-auto pt-5">
+                        <a href="Modulos/TestesDeSistema/produto_minimo_viavel.html"
+                            class="ux-btn ux-btn-ghost rounded-xl px-4 py-2 text-xs">
+                            <span>Abrir Apresentação</span>
                             <isax-anim name="arrow-right" size="15"></isax-anim>
                         </a>
                     </div>
@@ -689,7 +859,8 @@
             <p class="mt-1 text-sm portal-muted">Tente limpar o filtro ou pergunte por voz ao Guia do Curso.</p>
         </div>
 
-        <footer class="flex flex-col items-center justify-between gap-3 border-t pt-8 text-xs sm:flex-row portal-border portal-muted">
+        <footer
+            class="flex flex-col items-center justify-between gap-3 border-t pt-8 text-xs sm:flex-row portal-border portal-muted">
             <p>Curso de Desenvolvimento de Sistemas — SENAI • Turma DevTarde</p>
             <button type="button" data-open-voice-guide class="ux-btn ux-btn-ghost rounded-xl px-3.5 py-1.5 text-xs">
                 <isax-anim name="microphone" size="14"></isax-anim>
@@ -699,7 +870,8 @@
     </main>
 
     <!-- MODAL PRINCIPAL: Gestão de Alunos DevTarde -->
-    <section id="studentsApp" class="ux-modal-animate fixed inset-0 z-50 hidden overflow-y-auto bg-slate-950/80 p-4 backdrop-blur-md"
+    <section id="studentsApp"
+        class="ux-modal-animate fixed inset-0 z-50 hidden overflow-y-auto bg-slate-950/80 p-4 backdrop-blur-md"
         aria-labelledby="studentsTitle" role="dialog" aria-modal="true">
         <div class="ux-surface mx-auto my-6 w-full max-w-6xl rounded-3xl p-5 sm:my-10 sm:p-8">
             <div class="flex flex-col gap-5 border-b pb-6 sm:flex-row sm:items-end sm:justify-between portal-border">
@@ -708,17 +880,22 @@
                         <span class="rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-wider"
                             style="background:var(--ds-accent-soft);border-color:var(--ds-accent-border);color:var(--ds-accent);">DevTarde</span>
                         <span id="storageStatus"
-                            class="rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 text-xs font-semibold text-amber-400">Local Sync</span>
+                            class="rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 text-xs font-semibold text-amber-400">Local
+                            Sync</span>
                     </div>
-                    <h2 id="studentsTitle" class="ds-display text-2xl font-bold portal-ink sm:text-3xl">Gestão de alunos e currículos</h2>
-                    <p class="mt-1.5 text-sm portal-muted">Cadastre talentos, organize especialidades e compartilhe currículos.</p>
+                    <h2 id="studentsTitle" class="ds-display text-2xl font-bold portal-ink sm:text-3xl">Gestão de alunos
+                        e currículos</h2>
+                    <p class="mt-1.5 text-sm portal-muted">Cadastre talentos, organize especialidades e compartilhe
+                        currículos.</p>
                 </div>
                 <div class="flex gap-2.5">
-                    <button id="closeStudentsApp" type="button" class="ux-btn ux-btn-ghost rounded-xl px-4 py-2 text-xs">
+                    <button id="closeStudentsApp" type="button"
+                        class="ux-btn ux-btn-ghost rounded-xl px-4 py-2 text-xs">
                         <isax-anim name="close" size="15"></isax-anim>
                         <span>Fechar</span>
                     </button>
-                    <button id="newStudentButton" type="button" class="ux-btn ux-btn-primary rounded-xl px-4 py-2 text-xs">
+                    <button id="newStudentButton" type="button"
+                        class="ux-btn ux-btn-primary rounded-xl px-4 py-2 text-xs">
                         <isax-anim name="user-add" size="16"></isax-anim>
                         <span>Novo aluno</span>
                     </button>
@@ -728,13 +905,15 @@
             <div id="studentFeedback" class="mt-5 hidden rounded-xl border px-4 py-3 text-sm" role="status"></div>
             <div class="mt-6 grid gap-3 sm:grid-cols-3">
                 <label class="sm:col-span-2">
-                    <span class="mb-2 block text-xs font-semibold uppercase tracking-wider portal-muted">Buscar por matrícula, nome ou habilidade</span>
+                    <span class="mb-2 block text-xs font-semibold uppercase tracking-wider portal-muted">Buscar por
+                        matrícula, nome ou habilidade</span>
                     <input id="studentSearch" type="search" placeholder="Ex.: NIT0000000 ou JavaScript"
                         class="ux-input w-full rounded-xl px-4 py-3 text-sm">
                 </label>
                 <div class="portal-subtle rounded-xl border p-4 portal-border">
                     <span class="block text-xs uppercase tracking-wider portal-muted">Resultados</span>
-                    <strong id="studentCount" class="ds-display mt-1 block text-2xl font-extrabold" style="color:var(--ds-accent);">0</strong>
+                    <strong id="studentCount" class="ds-display mt-1 block text-2xl font-extrabold"
+                        style="color:var(--ds-accent);">0</strong>
                 </div>
             </div>
             <div id="studentGrid" class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3"></div>
@@ -742,7 +921,8 @@
     </section>
 
     <!-- MODAL FORMULÁRIO DE ALUNO -->
-    <div id="studentFormModal" class="ux-modal-animate fixed inset-0 z-50 hidden overflow-y-auto bg-slate-950/80 p-4 backdrop-blur-md"
+    <div id="studentFormModal"
+        class="ux-modal-animate fixed inset-0 z-50 hidden overflow-y-auto bg-slate-950/80 p-4 backdrop-blur-md"
         role="dialog" aria-modal="true" aria-labelledby="studentFormTitle">
         <div class="ux-surface mx-auto my-6 max-w-3xl rounded-3xl p-5 sm:p-8">
             <div class="flex items-start justify-between gap-4 border-b pb-4 portal-border">
@@ -750,45 +930,55 @@
                     <h2 id="studentFormTitle" class="ds-display text-2xl font-bold portal-ink">Novo aluno</h2>
                     <p class="mt-1 text-sm portal-muted">Os campos marcados com * são obrigatórios.</p>
                 </div>
-                <button type="button" data-close-modal="studentFormModal"
-                    class="ux-btn ux-btn-ghost h-9 w-9 rounded-xl" aria-label="Fechar formulário">
+                <button type="button" data-close-modal="studentFormModal" class="ux-btn ux-btn-ghost h-9 w-9 rounded-xl"
+                    aria-label="Fechar formulário">
                     <isax-anim name="close" size="16"></isax-anim>
                 </button>
             </div>
             <form id="studentForm" class="mt-6 space-y-5">
                 <div class="grid gap-4 sm:grid-cols-2">
                     <label>
-                        <span class="mb-1.5 block text-xs font-semibold uppercase tracking-wider portal-secondary">Matrícula *</span>
+                        <span
+                            class="mb-1.5 block text-xs font-semibold uppercase tracking-wider portal-secondary">Matrícula
+                            *</span>
                         <input id="studentRegistration" required maxlength="10" pattern="[A-Z]{3}[0-9]{7}"
                             class="ux-input w-full rounded-xl px-4 py-3 text-sm uppercase">
                         <small class="mt-1 block text-xs portal-muted">Formato: NIT0312117</small>
                     </label>
                     <label>
-                        <span class="mb-1.5 block text-xs font-semibold uppercase tracking-wider portal-secondary">Nome completo *</span>
+                        <span class="mb-1.5 block text-xs font-semibold uppercase tracking-wider portal-secondary">Nome
+                            completo *</span>
                         <input id="studentName" required class="ux-input w-full rounded-xl px-4 py-3 text-sm">
                     </label>
                     <label>
-                        <span class="mb-1.5 block text-xs font-semibold uppercase tracking-wider portal-secondary">Telefone / WhatsApp *</span>
+                        <span
+                            class="mb-1.5 block text-xs font-semibold uppercase tracking-wider portal-secondary">Telefone
+                            / WhatsApp *</span>
                         <input id="studentPhone" required inputmode="tel" placeholder="(21) 99999-9999"
                             class="ux-input w-full rounded-xl px-4 py-3 text-sm">
                     </label>
                     <label>
-                        <span class="mb-1.5 block text-xs font-semibold uppercase tracking-wider portal-secondary">Link do currículo ou portfólio *</span>
+                        <span class="mb-1.5 block text-xs font-semibold uppercase tracking-wider portal-secondary">Link
+                            do currículo ou portfólio *</span>
                         <input id="studentPortfolio" required type="url" placeholder="https://seusite.com/curriculo"
                             class="ux-input w-full rounded-xl px-4 py-3 text-sm">
-                        <small class="mt-1 block text-xs portal-muted">Use um endereço público começando com https://</small>
+                        <small class="mt-1 block text-xs portal-muted">Use um endereço público começando com
+                            https://</small>
                     </label>
                     <label>
-                        <span class="mb-1.5 block text-xs font-semibold uppercase tracking-wider portal-secondary">Foto por arquivo</span>
+                        <span class="mb-1.5 block text-xs font-semibold uppercase tracking-wider portal-secondary">Foto
+                            por arquivo</span>
                         <input id="studentPhotoFile" type="file" accept="image/*"
                             class="ux-input w-full rounded-xl px-3 py-2 text-xs file:mr-3 file:rounded-lg file:border-0 file:bg-cyan-500 file:px-3 file:py-1.5 file:font-semibold file:text-slate-950">
                         <small class="mt-1 block text-xs portal-muted">PNG, JPG ou WEBP até 2 MB.</small>
                     </label>
                     <label>
-                        <span class="mb-1.5 block text-xs font-semibold uppercase tracking-wider portal-secondary">Foto por URL</span>
+                        <span class="mb-1.5 block text-xs font-semibold uppercase tracking-wider portal-secondary">Foto
+                            por URL</span>
                         <input id="studentPhotoUrl" type="url" placeholder="https://site.com/foto.jpg"
                             class="ux-input w-full rounded-xl px-4 py-3 text-sm">
-                        <small class="mt-1 block text-xs portal-muted">Se informar os dois, a URL terá prioridade.</small>
+                        <small class="mt-1 block text-xs portal-muted">Se informar os dois, a URL terá
+                            prioridade.</small>
                     </label>
                 </div>
                 <div class="flex flex-wrap justify-end gap-3 border-t pt-5 portal-border">
@@ -804,7 +994,8 @@
     </div>
 
     <!-- MODAL VISUALIZAÇÃO DE ALUNO -->
-    <div id="studentViewModal" class="ux-modal-animate fixed inset-0 z-50 hidden overflow-y-auto bg-slate-950/80 p-4 backdrop-blur-md"
+    <div id="studentViewModal"
+        class="ux-modal-animate fixed inset-0 z-50 hidden overflow-y-auto bg-slate-950/80 p-4 backdrop-blur-md"
         role="dialog" aria-modal="true" aria-labelledby="studentViewTitle">
         <div class="ux-surface mx-auto my-6 max-w-5xl rounded-3xl p-5 sm:p-8">
             <div class="flex items-start justify-between gap-4">
@@ -814,13 +1005,14 @@
                         style="background:var(--ds-accent-soft);color:var(--ds-accent);">
                     </div>
                     <div>
-                        <p id="studentViewRegistration" class="ds-mono text-xs font-semibold" style="color:var(--ds-accent);"></p>
+                        <p id="studentViewRegistration" class="ds-mono text-xs font-semibold"
+                            style="color:var(--ds-accent);"></p>
                         <h2 id="studentViewTitle" class="ds-display mt-0.5 text-2xl font-bold portal-ink"></h2>
                         <p id="studentViewMeta" class="mt-1 text-sm portal-muted"></p>
                     </div>
                 </div>
-                <button type="button" data-close-modal="studentViewModal"
-                    class="ux-btn ux-btn-ghost h-9 w-9 rounded-xl" aria-label="Fechar aluno">
+                <button type="button" data-close-modal="studentViewModal" class="ux-btn ux-btn-ghost h-9 w-9 rounded-xl"
+                    aria-label="Fechar aluno">
                     <isax-anim name="close" size="16"></isax-anim>
                 </button>
             </div>
@@ -839,8 +1031,7 @@
                     <isax-anim name="edit" size="15"></isax-anim>
                     <span>Editar</span>
                 </button>
-                <button id="deleteStudentButton" type="button"
-                    class="ux-btn rounded-xl border px-4 py-2 text-xs"
+                <button id="deleteStudentButton" type="button" class="ux-btn rounded-xl border px-4 py-2 text-xs"
                     style="border-color:rgba(244,63,94,0.35);color:var(--ds-rose);background:var(--ds-rose-soft);">
                     <isax-anim name="trash" size="15"></isax-anim>
                     <span>Excluir</span>
